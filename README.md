@@ -7,8 +7,8 @@
 </p>
 
 <p align="center">
-  <a href="[APP_STORE_LINK](https://apps.apple.com/pl/app/lifesquares/id6835565640
-LifeSquares)"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" height="44"></a>
+  <a href="https://apps.apple.com/pl/app/lifesquares/id6835565640
+LifeSquares"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" height="44"></a>
 </p>
 
 <p align="center">
