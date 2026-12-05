@@ -3,7 +3,7 @@ import SwiftUI
 import LifeSquaresKit
 
 struct MiniGridView: View {
-    public init(totalDays: Int, elapsedDays: Int, todayIndex: Int?, color: GoalColor) {
+    init(totalDays: Int, elapsedDays: Int, todayIndex: Int?, color: GoalColor) {
         self.totalDays = totalDays
         self.elapsedDays = elapsedDays
         self.todayIndex = todayIndex
