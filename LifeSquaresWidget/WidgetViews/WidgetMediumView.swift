@@ -15,7 +15,7 @@ struct WidgetMediumView: View {
             Text(title)
                 .font(.subheadline.weight(.semibold))
             HStack(alignment: .top, spacing: 16) {
-                GoalGridLayout(color: color, snapshot: snapshot, columnCount: columnCount, size: 54, daysBeforeToday: 16)
+                WidgetGoalGridLayout(color: color, snapshot: snapshot, columnCount: columnCount, size: 54, daysBeforeToday: 16)
                 VStack(alignment: .leading) {
                     Spacer(minLength: 0)
                     HStack(alignment: .firstTextBaseline) {

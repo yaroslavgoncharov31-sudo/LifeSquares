@@ -37,7 +37,7 @@ struct GoalWidgetView: View {
                     .containerBackground(for: .widget) {
                         GoalWidgetBackground(color: color, startPoint: .topLeading, endPoint: .bottomTrailing)
                     }
-            default: GoalGridLayout(color: color, snapshot: snapshot, columnCount: 10, size: 30, daysBeforeToday: 9)
+            default: WidgetGoalGridLayout(color: color, snapshot: snapshot, columnCount: 10, size: 30, daysBeforeToday: 9)
                     .containerBackground(for: .widget) {
                         GoalWidgetBackground(color: color, startPoint: .topLeading, endPoint: .bottomTrailing)
                     }

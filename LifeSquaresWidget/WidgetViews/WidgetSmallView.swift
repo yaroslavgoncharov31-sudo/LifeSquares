@@ -27,7 +27,7 @@ struct WidgetSmallView: View {
             .widgetGlassChip()
             .monospacedDigit()
             HStack(alignment: .top) {
-                GoalGridLayout(color: color, snapshot: snapshot, columnCount: columnCount, size: 50, daysBeforeToday: 19)
+                WidgetGoalGridLayout(color: color, snapshot: snapshot, columnCount: columnCount, size: 50, daysBeforeToday: 19)
             }
             Spacer(minLength: 0)
         }

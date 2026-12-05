@@ -3,7 +3,7 @@ import Foundation
 import TimeCore
 import LifeSquaresKit
 
-struct GoalGridLayout: View {
+struct WidgetGoalGridLayout: View {
     let color: GoalColor
     let snapshot: GoalSnapshot
     let columnCount: Int
