@@ -1,21 +1,22 @@
 import TimeCore
-public import SwiftUI
+import SwiftUI
+import LifeSquaresKit
 
-public struct MiniGridView: View {
+struct MiniGridView: View {
     public init(totalDays: Int, elapsedDays: Int, todayIndex: Int?, color: GoalColor) {
         self.totalDays = totalDays
         self.elapsedDays = elapsedDays
         self.todayIndex = todayIndex
         self.color = color
     }
-    public let totalDays: Int
-    public let elapsedDays: Int
-    public let todayIndex: Int?
-    public let color: GoalColor
+    let totalDays: Int
+    let elapsedDays: Int
+    let todayIndex: Int?
+    let color: GoalColor
 
     private let spacing: CGFloat = 1.5
 
-    public var body: some View {
+    var body: some View {
         Canvas { context, size in
             let side = min(size.width, size.height)
             let layout = MiniGridLayout.make(totalDays: totalDays, side: side, spacing: spacing)
@@ -43,7 +44,7 @@ public struct MiniGridView: View {
         }
         .aspectRatio(1, contentMode: .fit)
         .accessibilityElement()
-        .accessibilityLabel(String(localized: "\(elapsedDays) of \(totalDays) days passed", bundle: .module))
+        .accessibilityLabel(String(localized: "\(elapsedDays) of \(totalDays) days passed"))
     }
 }
 

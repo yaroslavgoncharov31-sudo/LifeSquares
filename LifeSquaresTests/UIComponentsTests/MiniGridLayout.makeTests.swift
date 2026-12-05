@@ -2,6 +2,7 @@ import Testing
 internal import LifeSquaresKit
 internal import Foundation
 internal import TimeCore
+@testable import LifeSquares
 @MainActor
 struct MiniGridLayout_makeTests {
 

@@ -17,28 +17,6 @@
         }
       }
     },
-    "%lld of %lld days passed" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld of %2$lld days passed"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Minęło dni: %1$lld z %2$lld"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Прошло дней: %1$lld из %2$lld"
-          }
-        }
-      }
-    },
     "~%lld" : {
       "localizations" : {
         "pl" : {
