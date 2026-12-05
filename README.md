@@ -7,7 +7,8 @@
 </p>
 
 <p align="center">
-  <a href="APP_STORE_LINK"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" height="44"></a>
+  <a href="[APP_STORE_LINK](https://apps.apple.com/pl/app/lifesquares/id6835565640
+LifeSquares)"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" height="44"></a>
 </p>
 
 <p align="center">
@@ -78,7 +79,7 @@ SwiftUI · SwiftData · WidgetKit · App Intents · Swift Testing · Swift Packa
 
 ## Getting started
 
-**Requirements:** Xcode 27, iOS 18+.
+**Requirements:** Xcode 27, iOS 26+.
 
 ```bash
 git clone https://github.com/yaroslavgoncharov31-sudo/LifeSquares.git
