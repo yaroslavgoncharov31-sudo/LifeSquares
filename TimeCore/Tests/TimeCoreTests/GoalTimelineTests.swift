@@ -161,10 +161,23 @@ struct GoalTimelineTests {
     }
 
     @Test func totalDays_acrossSpringForward_countsCalendarDays() {
-        let calendar = helper.makeCalendar(timeZoneID: "Europe/Moscow")
+        let calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
         let start = helper.makeDate(year: 2027, month: 3, day: 27, hour: 0, minute: 0, calendar: calendar)
         let end = helper.makeDate(year: 2027, month: 3, day: 29, hour: 0, minute: 0, calendar: calendar)
         let now = helper.makeDate(year: 2027, month: 3, day: 28, hour: 12, minute: 0, calendar: calendar)
+        let timeline = GoalTimeline(start: start, end: end, now: now, calendar: calendar)
+
+        #expect(timeline.totalDays == 3)
+        #expect(timeline.elapsedDays == 1)
+        #expect(timeline.cellState(at: 1) == .today)
+        #expect(timeline.cellState(at: 2) == .future)
+    }
+
+    @Test func totalDays_acrossAutumnForward_countsCalendarDays() {
+        let calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
+        let start = helper.makeDate(year: 2026, month: 10, day: 24, hour: 0, minute: 0, calendar: calendar)
+        let end = helper.makeDate(year: 2026, month: 10, day: 26, hour: 0, minute: 0, calendar: calendar)
+        let now = helper.makeDate(year: 2026, month: 10, day: 25, hour: 12, minute: 0, calendar: calendar)
         let timeline = GoalTimeline(start: start, end: end, now: now, calendar: calendar)
 
         #expect(timeline.totalDays == 3)
