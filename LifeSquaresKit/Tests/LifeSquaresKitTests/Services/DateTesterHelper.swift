@@ -22,7 +22,7 @@ struct DateTesterHelper {
         return Goal(title: "test", startDay: start, endDay: end, color: .slate, offWeekdays: [.saturday, .sunday], offDays: [offDay], calendar: calendar)
     }
     func makeCalendar(timeZoneID: String) -> Calendar  {
-        var calendar = Calendar.current
+        var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: timeZoneID)!
         return calendar
     }

@@ -13,7 +13,7 @@ struct DateTesterHelper {
         return date ?? Date()
     }
     func makeCalendar(timeZoneID: String) -> Calendar  {
-        var calendar = Calendar.current
+        var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: timeZoneID)!
         return calendar
     }
