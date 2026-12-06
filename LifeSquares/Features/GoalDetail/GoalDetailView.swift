@@ -13,10 +13,11 @@ struct GoalDetailView: View {
     @State private var hapticTrigger = false
     @State private var viewModel: ViewModel
     @FocusState private var isMilestoneFocused: Bool
+    private let today: Date
 
-
-    init(goal: Goal, calendar: Calendar = .autoupdatingCurrent, now: @escaping () -> Date = Date.init) {
+    init(today: Date, goal: Goal, calendar: Calendar = .autoupdatingCurrent, now: @escaping () -> Date = Date.init) {
         _viewModel = State(initialValue: ViewModel(goal: goal, calendar: calendar, now: now))
+        self.today = today
     }
     private func milestoneRow(_ m: Milestone) -> some View {
         return HStack(spacing: 12) {
@@ -113,6 +114,9 @@ struct GoalDetailView: View {
             .padding(.horizontal, 4)
             milestoneSection
         }
+        .onChange(of: today) {
+            viewModel.refresh()
+        }
         .navigationTitle(viewModel.goal.title)
         .scrollDismissesKeyboard(.interactively)
         .toolbar {
@@ -177,5 +181,5 @@ private func qM(goal: Goal) -> Goal {
 #Preview {
     let calendar = Calendar(identifier: .gregorian)
     let now = calendar.date(from: DateComponents(year: 2026, month: 12, day: 28, hour: 10, minute: 30))!
-    GoalDetailView(goal: qM(goal: q()), calendar: calendar, now: { now })
+    GoalDetailView(today: now, goal: qM(goal: q()), calendar: calendar, now: { now })
 }

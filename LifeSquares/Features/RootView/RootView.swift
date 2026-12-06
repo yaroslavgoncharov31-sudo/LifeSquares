@@ -16,7 +16,7 @@ struct RootView: View {
                 GoalListView(now: now, calendar: calendar, isDemo: isDemo,
                              onStartDemo: { withAnimation { demoContainer = DemoGoalFactory.container()}})
                 .navigationDestination(for: Goal.self) { goal in
-                    GoalDetailView(goal: goal, calendar: calendar)
+                    GoalDetailView(today: now, goal: goal, calendar: calendar)
                 }
                 .navigationDestination(for: Route.self) { route in
                     switch route {
