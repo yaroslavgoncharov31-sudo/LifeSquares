@@ -1,7 +1,7 @@
 import SwiftData
 
 public enum SharedModelContainer {
-    public static let appGroupId = "group.com.yaroslavgoncharov.LifeSquares"
+    public static let appGroupId = appGroupID
 
     public static let shared: ModelContainer = make()
 
