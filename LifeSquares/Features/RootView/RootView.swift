@@ -8,7 +8,6 @@ struct RootView: View {
     @State private var demoContainer: ModelContainer? = nil
     @State private var now = Date()
     private var isDemo: Bool { demoContainer != nil }
-    @Environment(\.scenePhase) private var scenePhase
     private let calendar = Calendar.autoupdatingCurrent
     var body: some View {
         ZStack {
@@ -41,12 +40,6 @@ struct RootView: View {
         .onReceive(NotificationCenter.default.publisher(for: ModelContext.didSave)) { _ in
             WidgetCenter.shared.reloadAllTimelines()
         }
-        .onChange(of: scenePhase) {
-            if scenePhase == .active {
-                now = Date()
-            }
-        }
-
     }
 }
 
