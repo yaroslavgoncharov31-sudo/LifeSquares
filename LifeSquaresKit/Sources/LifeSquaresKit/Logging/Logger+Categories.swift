@@ -5,4 +5,5 @@ public extension Logger {
 
     static let persistence = Logger(subsystem: subsystem, category: "persistence")
     static let widget = Logger(subsystem: subsystem, category: "widget")
+    static let app = Logger(subsystem: subsystem, category: "app")
 }
