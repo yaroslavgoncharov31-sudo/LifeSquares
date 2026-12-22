@@ -14,28 +14,28 @@ public final class Goal: Identifiable {
         set { colorRaw = newValue.rawValue }
     }
     public var offWeekdaysRaw: Int = 0
+    public var includesHolidays: Bool = false
     public var offWeekdays: OffWeekdays {
         get { OffWeekdays(rawValue: offWeekdaysRaw) }
         set { offWeekdaysRaw = newValue.rawValue }
     }
-    public var offDays: [Date] = []
     @Relationship(deleteRule: .cascade, inverse: \Milestone.goal) public var milestones: [Milestone]? = []
 
-    public init(title: String, startDay: Date, endDay: Date, color: GoalColor, offWeekdays: OffWeekdays, offDays: [Date], calendar: Calendar = .current) {
+    public init(title: String, startDay: Date, endDay: Date, color: GoalColor, offWeekdays: OffWeekdays, includesHolidays: Bool, calendar: Calendar = .current) {
         self.title = title
         self.startDay = calendar.startOfDay(for: startDay)
         self.endDay = calendar.startOfDay(for: endDay)
         self.color = color
         self.offWeekdays = offWeekdays
-        self.offDays = Set(offDays.map{ calendar.startOfDay(for: $0) }).sorted()
+        self.includesHolidays = includesHolidays
     }
-    public func update(title: String, startDay: Date, endDay: Date, color: GoalColor, offWeekdays: OffWeekdays, offDays: [Date], calendar: Calendar = .current) {
+    public func update(title: String, startDay: Date, endDay: Date, color: GoalColor, offWeekdays: OffWeekdays, includesHolidays: Bool, calendar: Calendar = .current) {
         self.title = title
         self.startDay = calendar.startOfDay(for: startDay)
         self.endDay = calendar.startOfDay(for: endDay)
         self.color = color
         self.offWeekdays = offWeekdays
-        self.offDays = Set(offDays.map { calendar.startOfDay(for: $0) }).sorted()
+        self.includesHolidays = includesHolidays
     }
     public static let maxTitleLength = 30
 }

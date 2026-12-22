@@ -8,7 +8,7 @@ struct MiniGridLayout_makeTests {
 
     let helper = DateTesterHelper()
 
-    @Test func miniGridLayout_returnsCorrectCellSize() async throws {
+    @Test func miniGridLayout_returnsCorrectCellSize() {
         let layout = MiniGridLayout.make(totalDays: 100, side: 118, spacing: 2)
 
         #expect(layout.columns == 10)

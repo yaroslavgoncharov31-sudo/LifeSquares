@@ -7,22 +7,27 @@ internal import TimeCore
 @MainActor
 struct GoalMilestoneRelationshipTests {
 
+
+    //ALL BELOW TESTS HAVE SAME YEAR (2026) AND MONTH (X, OCTOBER), ONLY IF ANOTHER YEAR IS NOT MENTIONED
+
+
     let helper = DateTesterHelper()
     let container: ModelContainer
     let context: ModelContext
+    let calendar: Calendar
 
     init() throws {
         let config = ModelConfiguration(isStoredInMemoryOnly: true)
         container = try ModelContainer(for: Goal.self, Milestone.self, configurations: config)
         context = container.mainContext
+        calendar = helper.makeCalendar(timeZoneID: "Europe/Moscow")
     }
 
     @Test func inverse_goalMilestoneRelationship_worksCorrectly() throws {
-        let start = helper.makeStart()
-        let end = helper.makeEnd()
-        let calendar = helper.makeCalendar(timeZoneID: "Europe/Moscow")
+        let start = helper.makeDate(day: 12, calendar: calendar)
+        let end = helper.makeDate(day: 25, calendar: calendar)
 
-        let goal = Goal(title: "TestTitle", startDay: start, endDay: end, color: .blue, offWeekdays: [.saturday, .sunday], offDays: [], calendar: calendar)
+        let goal = Goal.fixture(start: start, end: end, calendar: calendar)
         let m1 = Milestone(title: "TestM1", targetDay: start, calendar: calendar)
         context.insert(goal)
         context.insert(m1)
@@ -35,11 +40,10 @@ struct GoalMilestoneRelationshipTests {
 
     @Test func cascadeDeletionRule_goalMilestoneRelationship_worksCorrectly() throws {
 
-        let start = helper.makeStart()
-        let end = helper.makeEnd()
-        let calendar = helper.makeCalendar(timeZoneID: "Europe/Moscow")
+        let start = helper.makeDate(day: 12, calendar: calendar)
+        let end = helper.makeDate(day: 25, calendar: calendar)
 
-        let goal = Goal(title: "TestTitle", startDay: start, endDay: end, color: .blue, offWeekdays: [.saturday, .sunday], offDays: [], calendar: calendar)
+        let goal = Goal.fixture(start: start, end: end, calendar: calendar)
         let m1 = Milestone(title: "TestM1", targetDay: start, calendar: calendar)
         let m2 = Milestone(title: "TestM2", targetDay: end, calendar: calendar)
         m1.goal = goal
@@ -63,11 +67,10 @@ struct GoalMilestoneRelationshipTests {
     }
 
     @Test func deletionMilestone_notAffectsGoal() throws {
-        let start = helper.makeStart()
-        let end = helper.makeEnd()
-        let calendar = helper.makeCalendar(timeZoneID: "Europe/Moscow")
+        let start = helper.makeDate(day: 12, calendar: calendar)
+        let end = helper.makeDate(day: 25, calendar: calendar)
 
-        let goal = Goal(title: "TestTitle", startDay: start, endDay: end, color: .blue, offWeekdays: [.saturday, .sunday], offDays: [], calendar: calendar)
+        let goal = Goal.fixture(start: start, end: end, calendar: calendar)
         let m1 = Milestone(title: "TestM1", targetDay: start, calendar: calendar)
         let m2 = Milestone(title: "TestM2", targetDay: end, calendar: calendar)
 
@@ -82,7 +85,7 @@ struct GoalMilestoneRelationshipTests {
 
         let beforeTest = try readContext.fetch(FetchDescriptor<Milestone>())
         #expect(beforeTest.count == 2)
-        
+
         readContext.delete(m1)
         try readContext.save()
 
@@ -96,10 +99,9 @@ struct GoalMilestoneRelationshipTests {
     }
 
     @Test func goal_withNoMilestones() throws {
-        let start = helper.makeStart()
-        let end = helper.makeEnd()
-        let calendar = helper.makeCalendar(timeZoneID: "Europe/Moscow")
-        let goal = Goal(title: "TestTitle", startDay: start, endDay: end, color: .blue, offWeekdays: [.saturday, .sunday], offDays: [], calendar: calendar)
+        let start = helper.makeDate(day: 12, calendar: calendar)
+        let end = helper.makeDate(day: 25, calendar: calendar)
+        let goal = Goal.fixture(start: start, end: end, calendar: calendar)
 
         let readContext = ModelContext(container)
         readContext.insert(goal)

@@ -14,7 +14,8 @@ struct GoalGridView: View {
                       spacing: 12) {
                 ForEach(goals) { goal in
                     NavigationLink(value: goal) {
-                        GoalCard(title: goal.title, color: goal.color, snapshot: goal.snapshot(now: now, calendar: calendar))
+                        // TODO(holidays): pass real holidays instead of an empty array
+                        GoalCard(title: goal.title, color: goal.color, snapshot: goal.snapshot(now: now, calendar: calendar, holidays: []))
                     }
                     .buttonStyle(.plain)
                 }

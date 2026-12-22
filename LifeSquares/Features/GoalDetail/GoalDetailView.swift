@@ -163,7 +163,8 @@ private func q() -> Goal {
     let end   = calendar.date(from: DateComponents(year: 2027, month: 4, day: 15, hour: 10, minute: 30))!
     return Goal(title: "Test", startDay: start, endDay: end,
                 color: .slate, offWeekdays: [.saturday, .sunday],
-                offDays: [], calendar: calendar)
+                // TODO(holidays): pass the real includesHolidays value instead of hardcoded false
+                includesHolidays: false, calendar: calendar)
 }
 private func qM(goal: Goal) -> Goal {
     let calendar = Calendar(identifier: .gregorian)

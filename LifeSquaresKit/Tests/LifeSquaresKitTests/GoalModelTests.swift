@@ -6,12 +6,22 @@ internal import TimeCore
 
 @MainActor
 struct GoalModelTests {
+
+
+    //ALL BELOW TESTS HAVE SAME YEAR (2026) AND MONTH (X, OCTOBER), ONLY IF ANOTHER YEAR IS NOT MENTIONED
+
+
     let helper = DateTesterHelper()
+    let calendar: Calendar
+
+    init() {
+        calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
+    }
 
     @Test(arguments: GoalColor.allCases)
     func goalColor_allCases(color: GoalColor) throws {
 
-        let goal = Goal(title: "Test", startDay: helper.makeStart(), endDay: helper.makeEnd(), color: .slate, offWeekdays: [], offDays: [])
+        let goal = Goal.fixture(start: helper.makeDate(day: 12, calendar: calendar), end: helper.makeDate(day: 25, calendar: calendar), offWeekdays: [], calendar: calendar)
         goal.color = color
 
         #expect(goal.color == color)
@@ -20,7 +30,7 @@ struct GoalModelTests {
 
     @Test func offWeekdays_overwrite_replacesBits() throws {
 
-        let goal = Goal(title: "Test", startDay: helper.makeStart(), endDay: helper.makeEnd(), color: .slate, offWeekdays: [.saturday, .sunday], offDays: [])
+        let goal = Goal.fixture(start: helper.makeDate(day: 12, calendar: calendar), end: helper.makeDate(day: 25, calendar: calendar), offWeekdays: [.saturday, .sunday], calendar: calendar)
         #expect(goal.offWeekdaysRaw == 65)
 
         goal.offWeekdays = [.monday]

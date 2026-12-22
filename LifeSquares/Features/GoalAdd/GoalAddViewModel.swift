@@ -66,7 +66,8 @@ extension GoalAddView {
                 }
             self.init(calendar: calendar, editingGoal: goal, title: goal.title,
                       startDay: goal.startDay, durationDays: duration, color: goal.color,
-                      offWeekdays: goal.offWeekdays, offDays: goal.offDays, milestones: drafts)
+                      // TODO(holidays): goal no longer stores offDays — edit mode starts with an empty list; restore from holidays when ready
+                      offWeekdays: goal.offWeekdays, offDays: [], milestones: drafts)
         }
 
         convenience init(calendar: Calendar = .autoupdatingCurrent, now: Date = .now) {
@@ -237,9 +238,11 @@ extension GoalAddView {
             let goal: Goal
             if let editingGoal {
                 goal = editingGoal
-                goal.update(title: trimmingTitle, startDay: startDay, endDay: endDay, color: color, offWeekdays: offWeekdays, offDays: offDays, calendar: calendar)
+                // TODO(holidays): pass the real includesHolidays value instead of hardcoded false
+                goal.update(title: trimmingTitle, startDay: startDay, endDay: endDay, color: color, offWeekdays: offWeekdays, includesHolidays: false, calendar: calendar)
             } else {
-                goal = Goal(title: trimmingTitle, startDay: startDay, endDay: endDay, color: color, offWeekdays: offWeekdays, offDays: offDays, calendar: calendar)
+                // TODO(holidays): pass the real includesHolidays value instead of hardcoded false
+                goal = Goal(title: trimmingTitle, startDay: startDay, endDay: endDay, color: color, offWeekdays: offWeekdays, includesHolidays: false, calendar: calendar)
                 context.insert(goal)
             }
             syncMilestones(of: goal, in: context)

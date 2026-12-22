@@ -27,7 +27,7 @@ struct GoalDetailViewModelTests {
             endDay: helper.makeDate(year: 2027, month: 2, day: 26, hour: 10, minute: 30, calendar: calendar),
             color: .slate,
             offWeekdays: [],
-            offDays: []
+            includesHolidays: false
         )
         let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now })
 
@@ -49,7 +49,7 @@ struct GoalDetailViewModelTests {
             endDay: helper.makeDate(year: 2027, month: 2, day: 26, hour: 10, minute: 30, calendar: calendar),
             color: .slate,
             offWeekdays: [],
-            offDays: []
+            includesHolidays: false
         )
         let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now })
         #expect(vm.snapshot.dayText == expected)
@@ -64,7 +64,7 @@ struct GoalDetailViewModelTests {
             endDay: helper.makeDate(year: 2027, month: 2, day: 26, hour: 10, minute: 30, calendar: calendar),
             color: .slate,
             offWeekdays: [],
-            offDays: []
+            includesHolidays: false
         )
         let target1 = helper.makeDate(year: 2026, month: 10, day: 16, hour: 10, minute: 30, calendar: calendar)
         let target2 = helper.makeDate(year: 2026, month: 10, day: 17, hour: 10, minute: 30, calendar: calendar)
@@ -102,7 +102,7 @@ struct GoalDetailViewModelTests {
             endDay: helper.makeDate(year: 2027, month: 2, day: 26, hour: 10, minute: 30, calendar: calendar),
             color: .slate,
             offWeekdays: [],
-            offDays: []
+            includesHolidays: false
         )
         let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now })
 
@@ -112,14 +112,13 @@ struct GoalDetailViewModelTests {
     @Test func workingDaysText_returnsCorrectText() {
         let calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
         let now = helper.makeDate(year: 2026, month: 10, day: 19, hour: 10, minute: 30, calendar: calendar)
-        let offDay = helper.makeDate(year: 2026, month: 10, day: 14, hour: 10, minute: 30, calendar: calendar)
         let goal = Goal(
             title: "Test",
             startDay: helper.makeDate(year: 2026, month: 10, day: 12, hour: 10, minute: 30, calendar: calendar),
             endDay: helper.makeDate(year: 2026, month: 10, day: 25, hour: 10, minute: 30, calendar: calendar),
             color: .slate,
             offWeekdays: [.saturday, .sunday],
-            offDays: [offDay]
+            includesHolidays: false
         )
         let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now })
 
@@ -129,14 +128,13 @@ struct GoalDetailViewModelTests {
     @Test func forecast_allMilestonesOpen_returnsCorrectValues() {
         let calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
         let now = helper.makeDate(year: 2026, month: 10, day: 19, hour: 10, minute: 30, calendar: calendar)
-        let offDay = helper.makeDate(year: 2026, month: 10, day: 14, hour: 10, minute: 30, calendar: calendar)
         let goal = Goal(
             title: "Test",
             startDay: helper.makeDate(year: 2026, month: 10, day: 12, hour: 10, minute: 30, calendar: calendar),
             endDay: helper.makeDate(year: 2026, month: 10, day: 25, hour: 10, minute: 30, calendar: calendar),
             color: .slate,
             offWeekdays: [.saturday, .sunday],
-            offDays: [offDay]
+            includesHolidays: false
         )
         let target1 = helper.makeDate(year: 2026, month: 10, day: 16, hour: 10, minute: 30, calendar: calendar)
         let target2 = helper.makeDate(year: 2026, month: 10, day: 17, hour: 10, minute: 30, calendar: calendar)
@@ -159,14 +157,13 @@ struct GoalDetailViewModelTests {
     @Test func forecast_allMilestonesClosed_returnsCorrectValues() throws {
         let calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
         let now = helper.makeDate(year: 2026, month: 10, day: 19, hour: 10, minute: 30, calendar: calendar)
-        let offDay = helper.makeDate(year: 2026, month: 10, day: 14, hour: 10, minute: 30, calendar: calendar)
         let goal = Goal(
             title: "Test",
             startDay: helper.makeDate(year: 2026, month: 10, day: 12, hour: 10, minute: 30, calendar: calendar),
             endDay: helper.makeDate(year: 2026, month: 10, day: 25, hour: 10, minute: 30, calendar: calendar),
             color: .slate,
             offWeekdays: [.saturday, .sunday],
-            offDays: [offDay]
+            includesHolidays: false
         )
         let target1 = helper.makeDate(year: 2026, month: 10, day: 16, hour: 10, minute: 30, calendar: calendar)
         let target2 = helper.makeDate(year: 2026, month: 10, day: 17, hour: 10, minute: 30, calendar: calendar)
@@ -193,14 +190,13 @@ struct GoalDetailViewModelTests {
     @Test func forecast_halfMilestonesClosed_returnsCorrectValues() throws {
         let calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
         let now = helper.makeDate(year: 2026, month: 10, day: 19, hour: 10, minute: 30, calendar: calendar)
-        let offDay = helper.makeDate(year: 2026, month: 10, day: 14, hour: 10, minute: 30, calendar: calendar)
         let goal = Goal(
             title: "Test",
             startDay: helper.makeDate(year: 2026, month: 10, day: 12, hour: 10, minute: 30, calendar: calendar),
             endDay: helper.makeDate(year: 2026, month: 10, day: 25, hour: 10, minute: 30, calendar: calendar),
             color: .slate,
             offWeekdays: [.saturday, .sunday],
-            offDays: [offDay]
+            includesHolidays: false
         )
         let target1 = helper.makeDate(year: 2026, month: 10, day: 16, hour: 10, minute: 30, calendar: calendar)
         let target2 = helper.makeDate(year: 2026, month: 10, day: 17, hour: 10, minute: 30, calendar: calendar)
@@ -230,14 +226,13 @@ struct GoalDetailViewModelTests {
     func gridAccessibilityText_returnsCorrectText(day: Int, output: String) {
         let calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
         let now = helper.makeDate(year: 2026, month: 10, day: day, hour: 10, minute: 30, calendar: calendar)
-        let offDay = helper.makeDate(year: 2026, month: 10, day: 14, hour: 10, minute: 30, calendar: calendar)
         let goal = Goal(
             title: "Test",
             startDay: helper.makeDate(year: 2026, month: 10, day: 12, hour: 10, minute: 30, calendar: calendar),
             endDay: helper.makeDate(year: 2026, month: 10, day: 25, hour: 10, minute: 30, calendar: calendar),
             color: .slate,
             offWeekdays: [.saturday, .sunday],
-            offDays: [offDay]
+            includesHolidays: false
         )
         let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now })
 
@@ -247,14 +242,13 @@ struct GoalDetailViewModelTests {
     @Test func cells_hasCorrectAmount_andState() {
         let calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
         let now = helper.makeDate(year: 2026, month: 10, day: 19, hour: 10, minute: 30, calendar: calendar)
-        let offDay = helper.makeDate(year: 2026, month: 10, day: 14, hour: 10, minute: 30, calendar: calendar)
         let goal = Goal(
             title: "Test",
             startDay: helper.makeDate(year: 2026, month: 10, day: 12, hour: 10, minute: 30, calendar: calendar),
             endDay: helper.makeDate(year: 2026, month: 10, day: 25, hour: 10, minute: 30, calendar: calendar),
             color: .slate,
             offWeekdays: [.saturday, .sunday],
-            offDays: [offDay]
+            includesHolidays: false
         )
         let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now })
 
@@ -265,14 +259,13 @@ struct GoalDetailViewModelTests {
     @Test func toggle_changesMilestoneStatusCorrectly() throws {
         let calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
         let now = helper.makeDate(year: 2026, month: 10, day: 19, hour: 10, minute: 30, calendar: calendar)
-        let offDay = helper.makeDate(year: 2026, month: 10, day: 14, hour: 10, minute: 30, calendar: calendar)
         let goal = Goal(
             title: "Test",
             startDay: helper.makeDate(year: 2026, month: 10, day: 12, hour: 10, minute: 30, calendar: calendar),
             endDay: helper.makeDate(year: 2026, month: 10, day: 25, hour: 10, minute: 30, calendar: calendar),
             color: .slate,
             offWeekdays: [.saturday, .sunday],
-            offDays: [offDay]
+            includesHolidays: false
         )
         let targertDay = helper.makeDate(year: 2026, month: 10, day: 20, hour: 10, minute: 30, calendar: calendar)
         let m = Milestone(title: "Test", targetDay: targertDay)
@@ -305,14 +298,13 @@ struct GoalDetailViewModelTests {
     @Test func closureNow_returnsChangedVariable() {
         let calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
         var now = helper.makeDate(year: 2026, month: 10, day: 19, hour: 10, minute: 30, calendar: calendar)
-        let offDay = helper.makeDate(year: 2026, month: 10, day: 14, hour: 10, minute: 30, calendar: calendar)
         let goal = Goal(
             title: "Test",
             startDay: helper.makeDate(year: 2026, month: 10, day: 12, hour: 10, minute: 30, calendar: calendar),
             endDay: helper.makeDate(year: 2026, month: 10, day: 25, hour: 10, minute: 30, calendar: calendar),
             color: .slate,
             offWeekdays: [.saturday, .sunday],
-            offDays: [offDay]
+            includesHolidays: false
         )
         let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now })
         #expect(vm.snapshot.dayText == "7/14")

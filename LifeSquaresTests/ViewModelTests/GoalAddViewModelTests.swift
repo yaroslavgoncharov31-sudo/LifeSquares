@@ -253,7 +253,6 @@ struct GoalAddViewModelTests {
         #expect(saved.endDay == helper.makeDate(year: 2026, month: 11, day: 22, hour: 0, minute: 0, calendar: calendar))
         #expect(saved.color == .green)
         #expect(saved.offWeekdays == [.saturday, .sunday])
-        #expect(saved.offDays == [helper.makeDate(year: 2026, month: 10, day: 27, hour: 0, minute: 0, calendar: calendar)])
         let milestones = (saved.milestones ?? []).sorted { $0.targetDay < $1.targetDay }
         #expect(milestones.map(\.title) == ["Test1", "Test2"])
         #expect(milestones.map(\.targetDay) == [
@@ -413,7 +412,7 @@ struct GoalAddViewModelTests {
             endDay: helper.makeDate(year: 2026, month: 10, day: 25, hour: 10, minute: 30, calendar: calendar),
             color: .green,
             offWeekdays: [.saturday, .sunday],
-            offDays: [helper.makeDate(year: 2026, month: 10, day: 13, hour: 10, minute: 30, calendar: calendar)],
+            includesHolidays: false,
             calendar: calendar
         )
         let m1 = Milestone(title: "Test1", targetDay: helper.makeDate(year: 2026, month: 10, day: 14, hour: 10, minute: 30, calendar: calendar), calendar: calendar)
@@ -442,7 +441,7 @@ struct GoalAddViewModelTests {
             endDay: helper.makeDate(year: 2026, month: 10, day: 25, hour: 10, minute: 30, calendar: calendar),
             color: .green,
             offWeekdays: [.saturday, .sunday],
-            offDays: [helper.makeDate(year: 2026, month: 10, day: 13, hour: 10, minute: 30, calendar: calendar)],
+            includesHolidays: false,
             calendar: calendar
         )
         context.insert(goal)
@@ -616,7 +615,7 @@ struct GoalAddViewModelTests {
             endDay: helper.makeDate(year: 2026, month: 10, day: 15, hour: 10, minute: 30, calendar: calendar),
             color: .blue,
             offWeekdays: [],
-            offDays: [],
+            includesHolidays: false,
             calendar: calendar
         )
         let vm = GoalAddView.ViewModel(calendar: calendar, goal: goal)

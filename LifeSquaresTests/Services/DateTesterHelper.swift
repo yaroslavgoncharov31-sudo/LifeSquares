@@ -19,11 +19,10 @@ struct DateTesterHelper {
         let calendar = makeCalendar(timeZoneID: "Europe/Warsaw")
         let start = makeDate(year: 2026, month: 10, day: 12, hour: 10, minute: 30, calendar: calendar)
         let end = makeDate(year: 2026, month: 10, day: 25, hour: 10, minute: 30, calendar: calendar)
-        let offDay = makeDate(year: 2026, month: 10, day: 14, hour: 10, minute: 30, calendar: calendar)
-        return Goal(title: "test", startDay: start, endDay: end, color: .slate, offWeekdays: [.saturday, .sunday], offDays: [offDay], calendar: calendar)
+        return Goal(title: "test", startDay: start, endDay: end, color: .slate, offWeekdays: [.saturday, .sunday], includesHolidays: false, calendar: calendar)
     }
     func makeCalendar(timeZoneID: String) -> Calendar  {
-        var calendar = Calendar.current
+        var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: timeZoneID)!
         return calendar
     }

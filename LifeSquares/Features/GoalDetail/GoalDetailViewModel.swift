@@ -30,7 +30,8 @@ extension GoalDetailView {
             self.goal = goal
             self.calendar = calendar
             self.now = now
-            let snapshot = goal.snapshot(now: now(), calendar: calendar)
+            // TODO(holidays): pass real holidays instead of an empty array
+            let snapshot = goal.snapshot(now: now(), calendar: calendar, holidays: [])
             self.snapshot = snapshot
             self.cells = Self.makeCells(from: snapshot)
         }
@@ -53,7 +54,8 @@ extension GoalDetailView {
         }
 
         func refresh() {
-            snapshot = goal.snapshot(now: now(), calendar: calendar)
+            // TODO(holidays): pass real holidays instead of an empty array
+            snapshot = goal.snapshot(now: now(), calendar: calendar, holidays: [])
             cells = Self.makeCells(from: snapshot)
         }
         func deleteGoal() throws {

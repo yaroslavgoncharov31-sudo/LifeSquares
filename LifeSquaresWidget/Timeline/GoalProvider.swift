@@ -55,7 +55,8 @@ struct GoalProvider: AppIntentTimelineProvider {
             return GoalEntry(date: date, content: .goal(
                 title: goal.title,
                 color: goal.color,
-                snapshot: goal.snapshot(now: date, calendar: calendar)))
+                // TODO(holidays): pass real holidays instead of an empty array
+                snapshot: goal.snapshot(now: date, calendar: calendar, holidays: [])))
         }
     }
 

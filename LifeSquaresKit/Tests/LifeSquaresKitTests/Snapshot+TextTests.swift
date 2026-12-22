@@ -1,10 +1,21 @@
 internal import TimeCore
 import Testing
 internal import LifeSquaresKit
+internal import Foundation
 
 struct Snapshot_TextTests {
+    
+
+    //ALL BELOW TESTS HAVE SAME YEAR (2026) AND MONTH (X, OCTOBER), ONLY IF ANOTHER YEAR IS NOT MENTIONED
+
+
 
     let helper = DateTesterHelper()
+    let calendar: Calendar
+
+    init() {
+        calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
+    }
 
     @Test(arguments: [
         (1, "Starting in 3 days"),
@@ -14,10 +25,9 @@ struct Snapshot_TextTests {
         (19, "14/14"),
     ])
     func snapshot_passedDays_returnsCorrectText(day: Int, result: String) async throws {
-        let calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
-        let now = helper.makeDate(year: 2026, month: 10, day: day, hour: 10, minute: 30, calendar: calendar)
-        let start = helper.makeDate(year: 2026, month: 10, day: 4, hour: 10, minute: 30, calendar: calendar)
-        let end = helper.makeDate(year: 2026, month: 10, day: 17, hour: 10, minute: 30, calendar: calendar)
+        let now = helper.makeDate(day: day, calendar: calendar)
+        let start = helper.makeDate(day: 4, calendar: calendar)
+        let end = helper.makeDate(day: 17, calendar: calendar)
         let snapshot = GoalSnapshot(start: start, end: end, now: now, calendar: calendar, offWeekdays: [], offDays: [], milestones: [])
 
         #expect(snapshot.dayText == result)
