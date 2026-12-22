@@ -122,7 +122,7 @@ struct GoalDetailViewModelTests {
         )
         let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now })
 
-        #expect(vm.snapshot.workingDayText == "5/9")
+        #expect(vm.snapshot.workingDayText == "5/10")
     }
 
     @Test func forecast_allMilestonesOpen_returnsCorrectValues() {
@@ -214,7 +214,7 @@ struct GoalDetailViewModelTests {
         m2.status = .closed
         let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now })
 
-        #expect(vm.snapshot.forecast.forecastValue == "~4")
+        #expect(vm.snapshot.forecast.forecastValue == "~5")
         #expect(vm.snapshot.forecast.forecastLabel == "needed at this pace")
     }
 

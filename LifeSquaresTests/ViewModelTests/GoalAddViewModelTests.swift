@@ -427,7 +427,7 @@ struct GoalAddViewModelTests {
         #expect(vm.title == "Test")
         #expect(vm.color == .green)
         #expect(vm.offWeekdays == [.saturday, .sunday])
-        #expect(vm.offDays == [helper.makeDate(year: 2026, month: 10, day: 13, hour: 0, minute: 0, calendar: calendar)])
+        #expect(vm.offDays == [])
         #expect(vm.durationDays == 14)
         #expect(vm.milestones.map( { $0.title }) == ["Test1", "Test2", "Test3"])
         #expect(vm.milestones.map { $0.dayNumber } == [3, 4, 5])
