@@ -27,9 +27,4 @@ struct DateTesterHelper {
         let start = makeDate(year: 2026, month: 11, day: 24, hour: 10, minute: 30, calendar: calendar)
         return start
     }
-    func makeEnd() -> Date {
-        let calendar = makeCalendar(timeZoneID: "Europe/Moscow")
-        let end = makeDate(year: 2027, month: 10, day: 15, hour: 10, minute: 30, calendar: calendar)
-        return end
-    }
 }

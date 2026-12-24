@@ -14,12 +14,7 @@ struct DateTesterHelper {
         let date = calendar.date(from: components)
         return date ?? Date()
     }
-    func makeData() -> Goal {
-        let calendar = makeCalendar(timeZoneID: "Europe/Warsaw")
-        let start = makeDate(year: 2026, month: 10, day: 12, hour: 10, minute: 30, calendar: calendar)
-        let end = makeDate(year: 2026, month: 10, day: 25, hour: 10, minute: 30, calendar: calendar)
-        return Goal(title: "test", startDay: start, endDay: end, color: .slate, offWeekdays: [.saturday, .sunday], includesHolidays: false, calendar: calendar)
-    }
+
     func makeCalendar(timeZoneID: String) -> Calendar  {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: timeZoneID)!
@@ -29,15 +24,5 @@ struct DateTesterHelper {
         let calendar = makeCalendar(timeZoneID: "Europe/Moscow")
         let start = makeDate(year: 2026, month: 10, day: 15, hour: 10, minute: 30, calendar: calendar)
         return start
-    }
-    func makeTarget() -> Date {
-        let calendar = makeCalendar(timeZoneID: "Europe/Moscow")
-        let start = makeDate(year: 2026, month: 10, day: 15, hour: 10, minute: 30, calendar: calendar)
-        return start
-    }
-    func makeEnd() -> Date {
-        let calendar = makeCalendar(timeZoneID: "Europe/Moscow")
-        let end = makeDate(year: 2027, month: 10, day: 15, hour: 10, minute: 30, calendar: calendar)
-        return end
     }
 }
