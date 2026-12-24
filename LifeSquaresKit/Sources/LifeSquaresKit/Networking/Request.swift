@@ -9,3 +9,10 @@ public struct Request<Response: Decodable & Sendable>: Sendable {
         self.query = query
     }
 }
+
+extension Request where Response == [HolidayDTO] {
+    public static func publicHolidays(year: Int, countryCode: String) -> Self {
+        Request(path: "Holidays/\(countryCode)/\(year)")
+    }
+
+}
