@@ -12,13 +12,13 @@ public struct HolidayRepository {
     public func holidays(countryCode: String, years: ClosedRange<Int>) async throws -> [Holiday] {
         var result: [Holiday] = []
         for year in years {
-            let holidays = try await holidays(client: client, store: store, countryCode: countryCode, year: year)
+            let holidays = try await holidays(countryCode: countryCode, year: year)
             result += holidays
         }
         return result
     }
 
-    private func holidays(client: any HTTPClient, store: HolidayStore, countryCode: String, year: Int) async throws -> [Holiday] {
+    private func holidays(countryCode: String, year: Int) async throws -> [Holiday] {
         if let cached = try? store.readHolidays(countryCode: countryCode, year: year) { return cached }
         let dtos = try await client.send(Request.publicHolidays(year: year, countryCode: countryCode))
         let holidays = dtos.filter (\.isNationalPublic).compactMap { $0.toHoliday() }
