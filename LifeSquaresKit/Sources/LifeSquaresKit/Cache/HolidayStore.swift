@@ -2,6 +2,7 @@ import Foundation
 
 public struct HolidayStore {
 
+    private let countriesFileName: String = "countries.json"
     public let directory: URL
 
     public init(directory: URL) {
@@ -38,5 +39,13 @@ public struct HolidayStore {
 
     public func readHolidays(countryCode: String, year: Int) throws -> [Holiday]? {
         return try read([Holiday].self, from: fileURL(countryCode: countryCode, year: year))
+    }
+
+    public func writeCountries(_ codes: [String]) throws {
+        try write(codes, to: countriesFileName)
+    }
+
+    public func readCountries() throws -> [String]? {
+        return try read([String].self, from: countriesFileName)
     }
 }
