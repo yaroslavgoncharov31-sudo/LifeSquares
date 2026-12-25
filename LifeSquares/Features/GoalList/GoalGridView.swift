@@ -6,6 +6,7 @@ struct GoalGridView: View {
     let goals: [Goal]
     let calendar: Calendar
     let now: Date
+    let holidays: [Holiday]
     @ScaledMetric(relativeTo: .body) private var minCardWidth: CGFloat = 160
 
     var body: some View {
@@ -14,8 +15,7 @@ struct GoalGridView: View {
                       spacing: 12) {
                 ForEach(goals) { goal in
                     NavigationLink(value: goal) {
-                        // TODO(holidays): pass real holidays instead of an empty array
-                        GoalCard(title: goal.title, color: goal.color, snapshot: goal.snapshot(now: now, calendar: calendar, holidays: []))
+                        GoalCard(title: goal.title, color: goal.color, snapshot: goal.snapshot(now: now, calendar: calendar, holidays: holidays))
                     }
                     .buttonStyle(.plain)
                 }

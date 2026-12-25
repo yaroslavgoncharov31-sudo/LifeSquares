@@ -11,8 +11,9 @@ struct GoalListView: View {
     private let calendar: Calendar
     private let isDemo: Bool
     private let onStartDemo: () -> Void
+    private let holidays: [Holiday]
 
-    init(now: Date, calendar: Calendar, isDemo: Bool = false, onStartDemo: @escaping () -> Void) {
+    init(now: Date, calendar: Calendar, isDemo: Bool = false, onStartDemo: @escaping () -> Void, holidays: [Holiday]) {
         self.now = now
         self.calendar = calendar
         let today = calendar.startOfDay(for: now)
@@ -22,9 +23,10 @@ struct GoalListView: View {
         )
         self.isDemo = isDemo
         self.onStartDemo = onStartDemo
+        self.holidays = holidays
     }
     var body: some View {
-        GoalGridView(goals: goals, calendar: calendar, now: now)
+        GoalGridView(goals: goals, calendar: calendar, now: now, holidays: holidays)
             .navigationTitle("Goals")
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
@@ -82,5 +84,5 @@ struct GoalListView: View {
 }
 
 #Preview {
-    GoalListView(now: .now, calendar: .current, onStartDemo: {})
+    GoalListView(now: .now, calendar: .current, onStartDemo: {}, holidays: [])
 }

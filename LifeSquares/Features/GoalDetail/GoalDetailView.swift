@@ -5,18 +5,22 @@ import SwiftData
 import LifeSquaresKit
 
 struct GoalDetailView: View {
-
     @Environment(\.modelContext) var context
     @Environment(\.dismiss) var dismiss
+
     @State private var showEdit = false
     @State private var showDeleteConfirmation = false
     @State private var hapticTrigger = false
     @State private var viewModel: ViewModel
-    @FocusState private var isMilestoneFocused: Bool
-    private let today: Date
 
-    init(today: Date, goal: Goal, calendar: Calendar = .autoupdatingCurrent, now: @escaping () -> Date = Date.init) {
-        _viewModel = State(initialValue: ViewModel(goal: goal, calendar: calendar, now: now))
+    @FocusState private var isMilestoneFocused: Bool
+
+    private let today: Date
+    private let holidays: [Holiday]
+
+    init(today: Date, goal: Goal, calendar: Calendar = .autoupdatingCurrent, now: @escaping () -> Date = Date.init, holidays:  [Holiday]) {
+        _viewModel = State(initialValue: ViewModel(goal: goal, calendar: calendar, now: now, holidays: holidays))
+        self.holidays = holidays
         self.today = today
     }
     private func milestoneRow(_ m: Milestone) -> some View {
@@ -117,6 +121,9 @@ struct GoalDetailView: View {
         .onChange(of: today) {
             viewModel.refresh()
         }
+        .onChange(of: holidays) {
+            viewModel.update(holidays)
+        }
         .navigationTitle(viewModel.goal.title)
         .scrollDismissesKeyboard(.interactively)
         .toolbar {
@@ -157,13 +164,13 @@ struct GoalDetailView: View {
     }
 }
 
+#if DEBUG
 private func q() -> Goal {
     let calendar = Calendar(identifier: .gregorian)
     let start = calendar.date(from: DateComponents(year: 2026, month: 10, day: 15, hour: 10, minute: 30))!
     let end   = calendar.date(from: DateComponents(year: 2027, month: 4, day: 15, hour: 10, minute: 30))!
     return Goal(title: "Test", startDay: start, endDay: end,
                 color: .slate, offWeekdays: [.saturday, .sunday],
-                // TODO(holidays): pass the real includesHolidays value instead of hardcoded false
                 includesHolidays: false, calendar: calendar)
 }
 private func qM(goal: Goal) -> Goal {
@@ -182,5 +189,7 @@ private func qM(goal: Goal) -> Goal {
 #Preview {
     let calendar = Calendar(identifier: .gregorian)
     let now = calendar.date(from: DateComponents(year: 2026, month: 12, day: 28, hour: 10, minute: 30))!
-    GoalDetailView(today: now, goal: qM(goal: q()), calendar: calendar, now: { now })
+    GoalDetailView(today: now, goal: qM(goal: q()), calendar: calendar, now: { now }, holidays: [])
 }
+
+#endif
