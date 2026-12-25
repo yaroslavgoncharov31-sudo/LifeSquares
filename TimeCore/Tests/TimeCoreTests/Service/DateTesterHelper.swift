@@ -17,4 +17,17 @@ struct DateTesterHelper {
         calendar.timeZone = TimeZone(identifier: timeZoneID)!
         return calendar
     }
+<<<<<<< HEAD
+    func makeStart() -> Date {
+        let calendar = makeCalendar(timeZoneID: "Europe/Moscow")
+        let start = makeDate(year: 2026, month: 10, day: 15, hour: 10, minute: 30, calendar: calendar)
+        return start
+    }
+    func makeNow() -> Date {
+        let calendar = makeCalendar(timeZoneID: "Europe/Moscow")
+        let start = makeDate(year: 2026, month: 11, day: 24, hour: 10, minute: 30, calendar: calendar)
+        return start
+    }
+=======
+>>>>>>> origin/develop
 }

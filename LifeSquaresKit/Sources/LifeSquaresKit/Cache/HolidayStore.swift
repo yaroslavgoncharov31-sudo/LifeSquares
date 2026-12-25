@@ -2,6 +2,7 @@ import Foundation
 
 public struct HolidayStore {
 
+    private let countriesFileName: String = "countries.json"
     public let directory: URL
 
     public init(directory: URL) {
@@ -16,22 +17,35 @@ public struct HolidayStore {
         return Self(directory: cachePath)
     }
 
-    private func fileURL(countryCode: String, year: Int) -> URL {
-        return directory.appending(component: "holidays-\(countryCode)-\(year).json")
-    }
-
-    public func write(holidays: [Holiday], countryCode: String, year: Int) throws {
+    private func write<Value: Encodable>(_ value: Value, to fileName: String) throws {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let url = fileURL(countryCode: countryCode, year: year)
-        let data = try JSONEncoder().encode(holidays)
-        try data.write(to: url, options: .atomic)
+        let data = try JSONEncoder().encode(value)
+        try data.write(to: directory.appending(component: fileName), options: .atomic)
     }
 
-    public func read(countryCode: String, year: Int) throws -> [Holiday]? {
-        let filePath = fileURL(countryCode: countryCode, year: year).path(percentEncoded: false)
-        guard FileManager.default.fileExists(atPath: filePath) else { return nil }
-        let data = try Data(contentsOf: fileURL(countryCode: countryCode, year: year))
-        let decoded = try JSONDecoder().decode([Holiday].self, from: data)
-        return decoded
+    private func read<Value: Decodable>(_ value: Value.Type, from fileName: String) throws -> Value? {
+        let url = directory.appending(path: fileName)
+        guard FileManager.default.fileExists(atPath: url.path(percentEncoded: false)) else { return nil }
+        return try JSONDecoder().decode(Value.self, from: try Data(contentsOf: url))
+    }
+
+    private func holidaysFileName(countryCode: String, year: Int) -> String {
+        "holidays-\(countryCode)-\(year).json"
+    }
+
+    public func writeHolidays(holidays: [Holiday], countryCode: String, year: Int) throws {
+        try write(holidays, to: holidaysFileName(countryCode: countryCode, year: year))
+    }
+
+    public func readHolidays(countryCode: String, year: Int) throws -> [Holiday]? {
+        return try read([Holiday].self, from: holidaysFileName(countryCode: countryCode, year: year))
+    }
+
+    public func writeCountries(_ codes: [String]) throws {
+        try write(codes, to: countriesFileName)
+    }
+
+    public func readCountries() throws -> [String]? {
+        return try read([String].self, from: countriesFileName)
     }
 }
