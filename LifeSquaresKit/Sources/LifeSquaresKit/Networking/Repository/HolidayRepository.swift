@@ -27,4 +27,14 @@ public struct HolidayRepository {
         }
         return holidays
     }
+
+    public func availableCountries() async throws -> [String] {
+        if let cached = try? store.readCountries() { return cached }
+        let dtos = try await client.send(Request.availableCountries)
+        let countryCodes = dtos.map(\.countryCode)
+        if !countryCodes.isEmpty {
+            try? store.writeCountries(countryCodes)
+        }
+        return countryCodes
+    }
 }

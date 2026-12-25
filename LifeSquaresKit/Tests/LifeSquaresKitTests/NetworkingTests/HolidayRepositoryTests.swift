@@ -8,8 +8,12 @@ final class HolidayRepositoryTests {
     private var store: HolidayStore { HolidayStore(directory: directory) }
     private let newYearDTO: HolidayDTO = HolidayDTO(date: "2026-01-01", name: "New Year", nationalHoliday: true, holidayTypes: ["Public"])
     private let newYear = Holiday(day: Day(year: 2026, month: 1, date: 1), name: "New Year")
+    private let frDTO = CountryDTO(countryCode: "FR")
+    private let plDTO = CountryDTO(countryCode: "PL")
 
     deinit { try? FileManager.default.removeItem(at: directory) }
+
+    //MARK: - holidays() tests
 
     @Test func emptyCache_loadsFromNetwork_andWritesToCache() async throws {
         let client = FakeHTTPClient(["Holidays/PL/2026": .success([newYearDTO])])
@@ -129,12 +133,94 @@ final class HolidayRepositoryTests {
     }
 
     @Test func emptyResponse_isNotCached() async throws {
-        let client = FakeHTTPClient(["Holidays/PL/2026": .success([])])
+        let client = FakeHTTPClient(["Holidays/PL/2026": .success([HolidayDTO]())])
         let repo = HolidayRepository(client: client, store: store)
 
         let result = try await repo.holidays(countryCode: "PL", years: 2026...2026)
 
         #expect(result.isEmpty)
         #expect(try store.readHolidays(countryCode: "PL", year: 2026) == nil)
+    }
+
+
+    //MARK: - availableCountries() tests
+
+
+    @Test func emptyCache_fetchesAvailableCountries_returns_andWritesToCache_inTheSameOrder() async throws {
+        let client = FakeHTTPClient(["Countries/Available": .success([plDTO, frDTO]) ])
+        let repo = HolidayRepository(client: client, store: store)
+        let result = try await repo.availableCountries()
+
+        #expect(result == ["PL", "FR"])
+        #expect(try store.readCountries() == ["PL", "FR"])
+        #expect(client.requestedPaths == ["Countries/Available"])
+    }
+
+    @Test func ifCacheExists_itIsReturned_networkCallDoesNotHappen() async throws {
+        try store.writeCountries(["PL", "FR"])
+        let client = FakeHTTPClient(["Countries/Available": .success([plDTO, frDTO]) ])
+        let repo = HolidayRepository(client: client, store: store)
+
+        let result = try await repo.availableCountries()
+        #expect(result == ["PL", "FR"])
+        #expect(client.requestedPaths.isEmpty)
+    }
+
+    @Test func brokenCountryCache_startsNewNetworkCall() async throws {
+        try store.writeCountries([])
+        let files = try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)
+        let file = try #require(files.first)
+        try Data("garbage".utf8).write(to: file)
+
+        let client = FakeHTTPClient(["Countries/Available": .success([plDTO, frDTO])])
+        let repo = HolidayRepository(client: client, store: store)
+
+        let result = try await repo.availableCountries()
+
+        #expect(try store.readCountries() == ["PL", "FR"])
+        #expect(result == ["PL", "FR"])
+        #expect(client.requestedPaths == ["Countries/Available"])
+    }
+
+    @Test func networkError_shootsOut_readCountriesReturnsNil() async throws {
+        let client = FakeHTTPClient(["Countries/Available": .failure(NetworkError.badStatus(500)) ])
+        let repo = HolidayRepository(client: client, store: store)
+
+        await #expect {
+            try await repo.availableCountries()
+        } throws: { error in
+            guard case NetworkError.badStatus(500) = error else { return false }
+            return true
+        }
+        #expect(try store.readCountries() == nil)
+    }
+
+    @Test func cancellationError_returnsProperly() async throws {
+        let client = FakeHTTPClient(["Countries/Available": .failure(CancellationError()) ])
+        let repo = HolidayRepository(client: client, store: store)
+
+        await #expect(throws: CancellationError.self) {
+            try await repo.availableCountries()
+        }
+    }
+
+    @Test func emptyAnswer_isNotCached() async throws {
+        let client = FakeHTTPClient(["Countries/Available": .success([CountryDTO]()) ])
+        let repo = HolidayRepository(client: client, store: store)
+
+        let result = try await repo.availableCountries()
+        #expect(result == [])
+        #expect(try store.readCountries() == nil)
+    }
+
+    @Test func cacheDidNotWrite_codesReturnAnyway() async throws {
+        try Data().write(to: directory)
+        let client = FakeHTTPClient(["Countries/Available": .success([plDTO, frDTO]) ])
+        let repo = HolidayRepository(client: client, store: store)
+
+        let result = try await repo.availableCountries()
+
+        #expect(try store.readCountries() == nil)
+        #expect(result == ["PL", "FR"])
     }
 }

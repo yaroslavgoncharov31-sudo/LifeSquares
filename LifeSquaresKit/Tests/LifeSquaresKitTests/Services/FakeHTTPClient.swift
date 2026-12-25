@@ -2,12 +2,12 @@ internal import Synchronization
 @testable internal import LifeSquaresKit
 
 final class FakeHTTPClient: HTTPClient {
-    private let responses: [String: Result<[HolidayDTO], any Error>]
+    private let responses: [String: Result<any Sendable, any Error>]
     private let paths = Mutex<[String]>([])
 
     var requestedPaths: [String] { paths.withLock { $0 } }
 
-    init(_ responses: [String: Result<[HolidayDTO], any Error>] = [:]) {
+    init(_ responses: [String: Result<any Sendable, any Error>] = [:]) {
         self.responses = responses
     }
 
