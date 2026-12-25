@@ -12,6 +12,10 @@ final class HolidayStoreTests {
 
     deinit { try? FileManager.default.removeItem(at: fileURL) }
 
+
+    ///            HOLIDAYS
+
+
     @Test func HolidayStore_writeAndRead_worksProperly() throws {
         let store = HolidayStore(directory: fileURL)
         let holiday1 = Holiday(day: Day(year: 2026, month: 10, date: 15), name: "SomeHoliday1")
@@ -76,4 +80,34 @@ final class HolidayStoreTests {
         #expect(result == [holiday])
     }
 
+
+    ///            COUNTRIES
+
+
+    @Test func writeCountries_readAndWrite_worksProperly() throws {
+        let codes: [String] = ["AG", "FR", "UK"]
+        let store = HolidayStore(directory: fileURL)
+        try store.writeCountries(codes)
+
+        let result = try store.readCountries()
+        #expect(result == ["AG", "FR", "UK"])
+    }
+
+    @Test func countriesFileIsMissing_returnsNil() throws {
+        let store = HolidayStore(directory: fileURL)
+        let result = try store.readCountries()
+
+        #expect(result == nil)
+    }
+
+    @Test func countriesAndHolidaysFiles_doNotOverlap() throws {
+        let store = HolidayStore(directory: fileURL)
+        let codes: [String] = ["AG", "FR", "UK"]
+        let holiday = Holiday(day: Day(year: 2026, month: 10, date: 15), name: "SomeHoliday")
+        try store.writeCountries(codes)
+        try store.writeHolidays(holidays: [holiday], countryCode: "PL", year: 2026)
+
+        #expect(try store.readCountries() == ["AG", "FR", "UK"])
+        #expect(try store.readHolidays(countryCode: "PL", year: 2026) == [holiday])
+    }
 }
