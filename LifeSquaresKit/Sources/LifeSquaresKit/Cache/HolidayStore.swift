@@ -29,16 +29,16 @@ public struct HolidayStore {
         return try JSONDecoder().decode(Value.self, from: try Data(contentsOf: url))
     }
 
-    private func fileURL(countryCode: String, year: Int) -> String {
+    private func holidaysFileName(countryCode: String, year: Int) -> String {
         "holidays-\(countryCode)-\(year).json"
     }
 
     public func writeHolidays(holidays: [Holiday], countryCode: String, year: Int) throws {
-        try write(holidays, to: fileURL(countryCode: countryCode, year: year))
+        try write(holidays, to: holidaysFileName(countryCode: countryCode, year: year))
     }
 
     public func readHolidays(countryCode: String, year: Int) throws -> [Holiday]? {
-        return try read([Holiday].self, from: fileURL(countryCode: countryCode, year: year))
+        return try read([Holiday].self, from: holidaysFileName(countryCode: countryCode, year: year))
     }
 
     public func writeCountries(_ codes: [String]) throws {
