@@ -4,7 +4,16 @@ internal import Foundation
 
 struct OffWeekdaysTests {
 
+
+    //ALL BELOW TESTS HAVE SAME YEAR (2026) AND MONTH (X, OCTOBER), ONLY IF ANOTHER YEAR IS NOT MENTIONED
+
+
     let helper = DateTesterHelper()
+    let calendar: Calendar
+
+    init() {
+        calendar = helper.makeCalendar(timeZoneID: "Europe/Moscow")
+    }
 
     @Test(arguments: [
         (4, OffWeekdays.sunday, 1),
@@ -16,8 +25,7 @@ struct OffWeekdaysTests {
         (10, OffWeekdays.saturday, 64),
     ])
     func offWeekdays_calendarSunday_returnsCorrectValue(day: Int, expected: OffWeekdays, raw: Int) throws {
-        let calendar = helper.makeCalendar(timeZoneID: "Europe/Moscow")
-        let date = helper.makeDate(year: 2026, month: 10, day: day, hour: 12, minute: 30, calendar: calendar)
+        let date = helper.makeDate(day: day, calendar: calendar)
         let day = calendar.component(.weekday, from: date)
 
         #expect(OffWeekdays.from(weekday: day) == expected)
