@@ -2,7 +2,7 @@ internal import Foundation
 
 struct DateTesterHelper {
 
-    func makeDate(year: Int, month: Int, day: Int, hour: Int, minute: Int, calendar: Calendar) -> Date {
+    func makeDate(year: Int = 2026, month: Int = 10, day: Int = 15, hour: Int = 10, minute: Int = 30, calendar: Calendar) -> Date {
         var components = DateComponents()
         components.year = year
         components.month = month
@@ -17,6 +17,7 @@ struct DateTesterHelper {
         calendar.timeZone = TimeZone(identifier: timeZoneID)!
         return calendar
     }
+<<<<<<< HEAD
     func makeStart() -> Date {
         let calendar = makeCalendar(timeZoneID: "Europe/Moscow")
         let start = makeDate(year: 2026, month: 10, day: 15, hour: 10, minute: 30, calendar: calendar)
@@ -27,4 +28,6 @@ struct DateTesterHelper {
         let start = makeDate(year: 2026, month: 11, day: 24, hour: 10, minute: 30, calendar: calendar)
         return start
     }
+=======
+>>>>>>> origin/develop
 }
