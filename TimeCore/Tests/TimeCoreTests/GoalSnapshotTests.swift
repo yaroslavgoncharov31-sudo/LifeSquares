@@ -4,16 +4,24 @@ internal import Foundation
 
 struct GoalSnapshotTests {
 
+
+    //ALL BELOW TESTS HAVE SAME YEAR (2026) AND MONTH (X, OCTOBER), ONLY IF ANOTHER YEAR IS NOT MENTIONED
+
+
     let helper = DateTesterHelper()
+    let calendar: Calendar
+
+    init() {
+        calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
+    }
 
     @Test func snapshot_wiresAllLayersTogether_week() {
-        let calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
-        let start = helper.makeDate(year: 2026, month: 10, day: 12, hour: 10, minute: 30, calendar: calendar)
-        let end = helper.makeDate(year: 2026, month: 10, day: 18, hour: 10, minute: 30, calendar: calendar)
-        let now =  helper.makeDate(year: 2026, month: 10, day: 15, hour: 10, minute: 30, calendar: calendar)
-        let target1 = helper.makeDate(year: 2026, month: 10, day: 13, hour: 10, minute: 30, calendar: calendar)
-        let target2 = helper.makeDate(year: 2026, month: 10, day: 16, hour: 10, minute: 30, calendar: calendar)
-        let target3 = helper.makeDate(year: 2026, month: 10, day: 17, hour: 10, minute: 30, calendar: calendar)
+        let start = helper.makeDate(day: 12, calendar: calendar)
+        let end = helper.makeDate(day: 18, calendar: calendar)
+        let now =  helper.makeDate(day: 15, calendar: calendar)
+        let target1 = helper.makeDate(day: 13, calendar: calendar)
+        let target2 = helper.makeDate(day: 16, calendar: calendar)
+        let target3 = helper.makeDate(day: 17, calendar: calendar)
         let i1 = MilestoneInput(targetDate: target1, status: .closed)
         let i2 = MilestoneInput(targetDate: target2, status: .open)
         let i3 = MilestoneInput(targetDate: target3, status: .open)
@@ -30,15 +38,14 @@ struct GoalSnapshotTests {
     }
 
     @Test func snapshot_wiresAllLayersTogether_twoWeeks() {
-        let calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
-        let dayOff = helper.makeDate(year: 2026, month: 10, day: 14, hour: 10, minute: 30, calendar: calendar)
-        let start = helper.makeDate(year: 2026, month: 10, day: 12, hour: 10, minute: 30, calendar: calendar)
-        let end = helper.makeDate(year: 2026, month: 10, day: 25, hour: 10, minute: 30, calendar: calendar)
-        let now =  helper.makeDate(year: 2026, month: 10, day: 19, hour: 10, minute: 30, calendar: calendar)
-        let target1 = helper.makeDate(year: 2026, month: 10, day: 12, hour: 10, minute: 30, calendar: calendar)
-        let target2 = helper.makeDate(year: 2026, month: 10, day: 13, hour: 10, minute: 30, calendar: calendar)
-        let target3 = helper.makeDate(year: 2026, month: 10, day: 15, hour: 10, minute: 30, calendar: calendar)
-        let target4 = helper.makeDate(year: 2026, month: 10, day: 21, hour: 10, minute: 30, calendar: calendar)
+        let dayOff = helper.makeDate(day: 14, calendar: calendar)
+        let start = helper.makeDate(day: 12, calendar: calendar)
+        let end = helper.makeDate(day: 25, calendar: calendar)
+        let now =  helper.makeDate(day: 19, calendar: calendar)
+        let target1 = helper.makeDate(day: 12, calendar: calendar)
+        let target2 = helper.makeDate(day: 13, calendar: calendar)
+        let target3 = helper.makeDate(day: 15, calendar: calendar)
+        let target4 = helper.makeDate(day: 21, calendar: calendar)
         let i1 = MilestoneInput(targetDate: target1, status: .closed)
         let i2 = MilestoneInput(targetDate: target2, status: .closed)
         let i3 = MilestoneInput(targetDate: target3, status: .open)
