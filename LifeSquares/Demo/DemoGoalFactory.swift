@@ -18,12 +18,13 @@ enum DemoGoalFactory {
         seed(into: container.mainContext, now: now, calendar: calendar)
         return container
     }
+    // TODO(holidays): pass the real includesHolidays value instead of hardcoded false
 
     static func seed(into context: ModelContext, now: Date, calendar: Calendar) {
-        _ = makeGoal(in: context, calendar: calendar, title: String(localized: "Pass Final Exams"), currentDay: 45, days: 60, now: now, color: .red, milestones: examsMilestones)
-        _ = makeGoal(in: context, calendar: calendar, title: String(localized: "Learn to Play Guitar"), currentDay: 50, days: 120, now: now, color: .magenta, milestones: guitarMilestones)
-        _ = makeGoal(in: context, calendar: calendar, title: String(localized: "5 km Run"), currentDay: 39, days: 42, now: now, color: .green, milestones: runMilestones)
-        _ = makeGoal(in: context, calendar: calendar, title: String(localized: "Launch a side project"), currentDay: -3, days: 90, now: now, color: .blue, milestones: sideProjectMilestones)
+        _ = makeGoal(in: context, calendar: calendar, title: String(localized: "Pass Final Exams"), currentDay: 45, days: 60, now: now, color: .red, includesHolidays: false, milestones: examsMilestones)
+        _ = makeGoal(in: context, calendar: calendar, title: String(localized: "Learn to Play Guitar"), currentDay: 50, days: 120, now: now, color: .magenta, includesHolidays: false, milestones: guitarMilestones)
+        _ = makeGoal(in: context, calendar: calendar, title: String(localized: "5 km Run"), currentDay: 39, days: 42, now: now, color: .green, includesHolidays: false, milestones: runMilestones)
+        _ = makeGoal(in: context, calendar: calendar, title: String(localized: "Launch a side project"), currentDay: -3, days: 90, now: now, color: .blue, includesHolidays: false, milestones: sideProjectMilestones)
     }
 
     static func makeGoal(
@@ -35,6 +36,7 @@ enum DemoGoalFactory {
         now: Date,
         color: GoalColor,
         offWeekdays: OffWeekdays = [],
+        includesHolidays: Bool,
         milestones: [MilestoneSpec] = []
     ) -> Goal {
         let today = calendar.startOfDay(for: now)
@@ -42,7 +44,6 @@ enum DemoGoalFactory {
         let end = calendar.date(byAdding: .day, value: days - 1, to: start)!
         let goal = Goal(
             title: title, startDay: start, endDay: end, color: color,
-            // TODO(holidays): pass the real includesHolidays value instead of hardcoded false
             offWeekdays: offWeekdays, includesHolidays: false, calendar: calendar
         )
         context.insert(goal)
