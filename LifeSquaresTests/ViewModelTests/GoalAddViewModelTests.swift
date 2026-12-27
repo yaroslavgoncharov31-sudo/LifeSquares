@@ -3,7 +3,7 @@ import SwiftData
 @testable import LifeSquares
 import Testing
 internal import TimeCore
-internal import LifeSquaresKit
+@testable internal import LifeSquaresKit
 
 @MainActor
 struct GoalAddViewModelTests {
@@ -82,22 +82,6 @@ struct GoalAddViewModelTests {
         #expect(vm.validationIssues == [.noWorkingDays])
     }
 
-    @Test func validation_allDays_areOffDays_returnsCorrectValidationIssue() {
-        let calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
-        let now = helper.makeDate(year: 2026, month: 10, day: 24, hour: 10, minute: 30, calendar: calendar)
-        let vm = GoalAddView.ViewModel(calendar: calendar, now: now)
-        vm.startDay = helper.makeDate(year: 2026, month: 10, day: 24, hour: 10, minute: 30, calendar: calendar)
-        vm.durationDays = 3
-        vm.title = "Test"
-        vm.offDays = [
-            helper.makeDate(year: 2026, month: 10, day: 24, hour: 10, minute: 30, calendar: calendar),
-            helper.makeDate(year: 2026, month: 10, day: 25, hour: 10, minute: 30, calendar: calendar),
-            helper.makeDate(year: 2026, month: 10, day: 26, hour: 10, minute: 30, calendar: calendar)
-        ]
-
-        #expect(vm.validationIssues == [.noWorkingDays])
-    }
-
     @Test func validation_milestone_putAtOutOfGoalScopeDay_returnsCorrectValidationIssue() {
         let calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
         let now = helper.makeDate(year: 2026, month: 10, day: 24, hour: 10, minute: 30, calendar: calendar)
@@ -123,51 +107,6 @@ struct GoalAddViewModelTests {
         #expect(vm.isValid == true)
     }
 
-    @Test func addOffDay_oneDayAddedTwoTimesWithDifferentTime_offDayArrayContainsOneNormalizedCopy() {
-        let calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
-        let now = helper.makeDate(year: 2026, month: 10, day: 24, hour: 10, minute: 30, calendar: calendar)
-        let vm = GoalAddView.ViewModel(calendar: calendar, now: now)
-        vm.startDay = helper.makeDate(year: 2026, month: 10, day: 24, hour: 10, minute: 30, calendar: calendar)
-
-        vm.addOffDay(helper.makeDate(year: 2026, month: 10, day: 25, hour: 10, minute: 30, calendar: calendar))
-        vm.addOffDay(helper.makeDate(year: 2026, month: 10, day: 25, hour: 18, minute: 30, calendar: calendar))
-
-        #expect(vm.offDays.count == 1)
-        let first = vm.offDays.first
-        #expect(first == helper.makeDate(year: 2026, month: 10, day: 25, hour: 0, minute: 0, calendar: calendar))
-    }
-
-    @Test func addOffDay_addedInDescendingOrder_returnsArrayCorrectlySorted() {
-        let calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
-        let now = helper.makeDate(year: 2026, month: 10, day: 24, hour: 10, minute: 30, calendar: calendar)
-        let vm = GoalAddView.ViewModel(calendar: calendar, now: now)
-        vm.startDay = helper.makeDate(year: 2026, month: 10, day: 24, hour: 10, minute: 30, calendar: calendar)
-
-        vm.addOffDay(helper.makeDate(year: 2026, month: 10, day: 29, hour: 10, minute: 30, calendar: calendar))
-        vm.addOffDay(helper.makeDate(year: 2026, month: 10, day: 31, hour: 10, minute: 30, calendar: calendar))
-        vm.addOffDay(helper.makeDate(year: 2026, month: 10, day: 30, hour: 10, minute: 30, calendar: calendar))
-        vm.addOffDay(helper.makeDate(year: 2026, month: 10, day: 26, hour: 18, minute: 30, calendar: calendar))
-
-        #expect(vm.offDays == [
-            helper.makeDate(year: 2026, month: 10, day: 26, hour: 0, minute: 0, calendar: calendar),
-            helper.makeDate(year: 2026, month: 10, day: 29, hour: 0, minute: 0, calendar: calendar),
-            helper.makeDate(year: 2026, month: 10, day: 30, hour: 0, minute: 0, calendar: calendar),
-            helper.makeDate(year: 2026, month: 10, day: 31, hour: 0, minute: 0, calendar: calendar)
-        ])
-    }
-
-    @Test func removeOffDay_removesSameDayWithAnotherTime() {
-        let calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
-        let now = helper.makeDate(year: 2026, month: 10, day: 24, hour: 10, minute: 30, calendar: calendar)
-        let vm = GoalAddView.ViewModel(calendar: calendar, now: now)
-        vm.startDay = helper.makeDate(year: 2026, month: 10, day: 24, hour: 10, minute: 30, calendar: calendar)
-
-        vm.addOffDay(helper.makeDate(year: 2026, month: 10, day: 29, hour: 10, minute: 30, calendar: calendar))
-        vm.removeOffDay(helper.makeDate(year: 2026, month: 10, day: 29, hour: 18, minute: 30, calendar: calendar))
-
-        #expect(vm.offDays.count == 0)
-    }
-
     @Test func save_invalidForm_throwsInvalidError() throws {
         let calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
         let now = helper.makeDate(year: 2026, month: 10, day: 24, hour: 10, minute: 30, calendar: calendar)
@@ -183,6 +122,7 @@ struct GoalAddViewModelTests {
             return
         }
     }
+
     @Test func save_validForm_persistsGoalWithMilestones() throws {
         let calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
         let now = helper.makeDate(year: 2026, month: 10, day: 24, hour: 10, minute: 30, calendar: calendar)
@@ -235,7 +175,6 @@ struct GoalAddViewModelTests {
         create.title = "Test"
         create.color = .green
         create.offWeekdays = [.saturday, .sunday]
-        create.addOffDay(helper.makeDate(year: 2026, month: 10, day: 27, hour: 10, minute: 30, calendar: calendar))
         create.addMilestone(title: "Test1", dayNumber: 7)
         create.addMilestone(title: "Test2", dayNumber: 14)
         let goal = try create.save(in: context)
@@ -605,7 +544,7 @@ struct GoalAddViewModelTests {
         #expect(g?.milestones == [])
     }
 
-    @Test func editingGoal_withTooLongTitle_returnsCorrectValidationIssue() throws {
+    @Test func editingGoal_withTooLongTitle_returnsCorrectValidationIssue() {
         let calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
         let gTitle = "qwertyuiopasdfghjklzxcvbnmqwer1"
         #expect(gTitle.count == 31)
@@ -621,6 +560,44 @@ struct GoalAddViewModelTests {
         let vm = GoalAddView.ViewModel(calendar: calendar, goal: goal)
         vm.title = gTitle
         #expect(vm.title.count == 31)
-        #expect(vm.validationIssues == [.titleTooLong])    }
+        #expect(vm.validationIssues == [.titleTooLong])
+    }
+
+    @Test func holiday_reducesAmountOfTotalAvailableDays_onlyIfFlag_includesHolidays_isRaisen() {
+        let calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
+        let goal = Goal(
+            title: "TestTitle",
+            startDay: helper.makeDate(year: 2026, month: 10, day: 14, hour: 10, minute: 30, calendar: calendar),
+            endDay: helper.makeDate(year: 2026, month: 10, day: 28, hour: 10, minute: 30, calendar: calendar),
+            color: .blue,
+            offWeekdays: [],
+            includesHolidays: false,
+            calendar: calendar
+        )
+        let vm = GoalAddView.ViewModel(calendar: calendar, goal: goal)
+        vm.holidays = [Holiday(day: Day(year: 2026, month: 10, date: 20), name: "SomeHoliday")]
+        #expect(vm.availability.totalAvailable == 15)
+        vm.includesHolidays = true
+        #expect(vm.availability.totalAvailable == 14)
+    }
+
+    @Test(arguments: [
+        (true, 2026...2027),
+        (false, nil)
+    ])
+    func holidayYearsOutput_correspondsToFlag(includesHolidays: Bool, years: ClosedRange<Int>?) {
+        let calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
+        let goal = Goal(
+            title: "TestTitle",
+            startDay: helper.makeDate(year: 2026, month: 10, day: 14, hour: 10, minute: 30, calendar: calendar),
+            endDay: helper.makeDate(year: 2027, month: 10, day: 28, hour: 10, minute: 30, calendar: calendar),
+            color: .blue,
+            offWeekdays: [],
+            includesHolidays: includesHolidays,
+            calendar: calendar
+        )
+        let vm = GoalAddView.ViewModel(calendar: calendar, goal: goal)
+        #expect(vm.holidayYears == years)
+    }
 }
 

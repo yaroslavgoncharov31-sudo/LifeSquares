@@ -767,22 +767,6 @@
         }
       }
     },
-    "Days off don't move the end date" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dni wolne nie przesuwają daty zakończenia"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Выходные не сдвигают дату окончания"
-          }
-        }
-      }
-    },
     "Days passed" : {
       "localizations" : {
         "pl" : {
@@ -1087,6 +1071,9 @@
         }
       }
     },
+    "Holidays count as normal days off" : {
+
+    },
     "How forecast works" : {
       "localizations" : {
         "pl" : {
@@ -1115,6 +1102,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Как работает прогноз\nПрогноз основан на текущем темпе: сколько рабочих дней ушло на уже закрытые этапы. Считается, что на каждый из оставшихся уйдет примерно столько же.\n\nПример: 2 этапа закрыты за 10 рабочих дней, осталось 4 → еще примерно 20 рабочих дней.\n\nПрогноз появится после закрытия первого этапа, когда пройдет примерно пятая часть рабочих дней цели. Все этапы считаются равнозначными. Выходные не учитываются."
+          }
+        }
+      }
+    },
+    "Include Holidays?" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uwzględnić święta?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включить праздники?"
           }
         }
       }
@@ -1580,22 +1583,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Проверьте выделенные поля"
-          }
-        }
-      }
-    },
-    "Specific non-working dates" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wybrane dni wolne"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Отдельные нерабочие даты"
           }
         }
       }
