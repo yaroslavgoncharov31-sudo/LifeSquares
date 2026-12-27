@@ -8,19 +8,21 @@ struct GoalArchiveView: View {
     @Query private var goals: [Goal]
     private let now: Date
     private let calendar: Calendar
+    private let holidays: [Holiday]
 
-    init(now: Date, calendar: Calendar = .autoupdatingCurrent) {
+    init(now: Date, calendar: Calendar = .autoupdatingCurrent, holidays: [Holiday]) {
         let today = calendar.startOfDay(for: now)
         _goals = Query(
             filter: #Predicate<Goal> { $0.endDay < today },
             sort: \.endDay, order: .reverse
         )
+        self.holidays = holidays
         self.now = now
         self.calendar = calendar
     }
 
     var body: some View {
-        GoalGridView(goals: goals, calendar: calendar, now: now)
+        GoalGridView(goals: goals, calendar: calendar, now: now, holidays: holidays)
             .navigationTitle("Archive")
             .overlay {
                 if goals.isEmpty {
@@ -35,6 +37,6 @@ struct GoalArchiveView: View {
 }
 
 #Preview {
-    GoalArchiveView(now: .now)
+    GoalArchiveView(now: .now, holidays: [])
 }
 

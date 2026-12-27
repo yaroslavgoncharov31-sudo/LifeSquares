@@ -9,11 +9,12 @@ struct GoalAddView: View {
     private enum Field: Hashable {
         case goalTitle, duration, milestoneTitle
     }
+    @Environment(\.holidaySettings) private var settings
+    @Environment(\.holidayRepository) private var repository
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
     @State private var viewModel: ViewModel
     @State private var saveError: GoalFormError?
-    @State private var newOffDay = Date()
     @State private var durationText: String = ""
     @FocusState private var isMilestoneFocused: Bool
     @FocusState private var focus: Field?
@@ -140,36 +141,15 @@ struct GoalAddView: View {
             }
         }
     }
-    private var offDaySection: some View {
-        Section {
-            ForEach(viewModel.offDays, id: \.self) { day in
-                Text(day.formatted(date: .abbreviated, time: .omitted))
-            }
-            .onDelete { indexSet in
-                indexSet.map { viewModel.offDays[$0] }.forEach(viewModel.removeOffDay)
-            }
-            HStack {
-                if let range = viewModel.goalRange {
-                    DatePicker("Date", selection: $newOffDay, in: range, displayedComponents: .date)
-                        .labelsHidden()
-                    Spacer()
-                    Button("Add") {
-                        withAnimation {
-                            viewModel.addOffDay(newOffDay)
-                        }
-                    }
-                    .buttonStyle(.borderless)
-                } else {
-                    Text("Specify duration first")
-                        .foregroundStyle(.primary)
-                }
-            }
-        } header: {
-            Text("Specific non-working dates")
+
+    private var holidayToggleSection: some View {
+        Section() {
+            Toggle("Include Holidays?", isOn: $viewModel.includesHolidays)
         } footer: {
-            Text("Days off don't move the end date")
+            Text("Holidays count as normal days off")
         }
     }
+
     private var milestoneSection: some View {
         Section {
             ForEach(viewModel.milestones) { m in
@@ -199,12 +179,19 @@ struct GoalAddView: View {
             termSection
             colorSection
             weekdaySection
-            offDaySection
+            holidayToggleSection
             milestoneSection
         }
         .navigationTitle(viewModel.isEditing ? "Edit goal" : "New goal")
         .interactiveDismissDisabled(viewModel.hasChanges)
         .navigationBarTitleDisplayMode(.inline)
+        .task(id: viewModel.holidayYears) {
+            guard let repository, let code = settings.countryCode,
+                  let years = viewModel.holidayYears,
+                  let loaded = try? await repository.holidays(countryCode: code, years: years),
+                    !Task.isCancelled else { return }
+            viewModel.holidays = loaded.filter { !settings.disabledHolidays.contains($0.name) }
+        }
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button("Cancel") { dismiss() }

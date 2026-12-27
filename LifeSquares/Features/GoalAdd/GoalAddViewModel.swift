@@ -21,7 +21,7 @@ extension GoalAddView {
         var durationDays: Int
         var color: GoalColor
         var offWeekdays: OffWeekdays
-        var offDays: [Date]
+        var includesHolidays: Bool
         var milestones: [MilestoneKey]
     }
 
@@ -38,8 +38,8 @@ extension GoalAddView {
         private let initialState: FormState
 
         private init(calendar: Calendar, editingGoal: Goal?, title: String, startDay: Date,
-                     durationDays: Int, color: GoalColor, offWeekdays: OffWeekdays,
-                     offDays: [Date], milestones: [MilestoneDraft]) {
+                     durationDays: Int, color: GoalColor, offWeekdays: OffWeekdays, includesHolidays: Bool,
+                     milestones: [MilestoneDraft]) {
             self.calendar = calendar
             self.editingGoal = editingGoal
             self.title = title
@@ -47,12 +47,15 @@ extension GoalAddView {
             self.durationDays = durationDays
             self.color = color
             self.offWeekdays = offWeekdays
-            self.offDays = offDays
+            self.includesHolidays = includesHolidays
             self.milestones = milestones
             self.availability = Self.makeAvailability(calendar: calendar, start: startDay,
                                                       durationDays: durationDays,
-                                                      offWeekdays: offWeekdays, offDays: offDays)
-            self.initialState = Self.makeState(title: title, startDay: startDay, durationDays: durationDays, color: color, offWeekdays: offWeekdays, offDays: offDays, milestones: milestones)
+                                                      offWeekdays: offWeekdays, offDays: [])
+            self.initialState = Self.makeState(title: title, startDay: startDay,
+                                               durationDays: durationDays, color: color,
+                                               offWeekdays: offWeekdays, includesHolidays: includesHolidays,
+                                               milestones: milestones)
         }
 
         convenience init(calendar: Calendar = .autoupdatingCurrent, goal: Goal) {
@@ -66,21 +69,20 @@ extension GoalAddView {
                 }
             self.init(calendar: calendar, editingGoal: goal, title: goal.title,
                       startDay: goal.startDay, durationDays: duration, color: goal.color,
-                      // TODO(holidays): goal no longer stores offDays — edit mode starts with an empty list; restore from holidays when ready
-                      offWeekdays: goal.offWeekdays, offDays: [], milestones: drafts)
+                      offWeekdays: goal.offWeekdays, includesHolidays: goal.includesHolidays, milestones: drafts)
         }
 
         convenience init(calendar: Calendar = .autoupdatingCurrent, now: Date = .now) {
             self.init(calendar: calendar, editingGoal: nil, title: "",
                       startDay: calendar.startOfDay(for: now),
                       durationDays: 30, color: .blue,
-                      offWeekdays: [], offDays: [],
+                      offWeekdays: [], includesHolidays: false,
                       milestones: [])
         }
 
         private var currentState: FormState {
             Self.makeState(title: title, startDay: startDay, durationDays: durationDays,
-                           color: color, offWeekdays: offWeekdays, offDays: offDays,
+                           color: color, offWeekdays: offWeekdays, includesHolidays: includesHolidays,
                            milestones: milestones)
         }
         var hasChanges: Bool { currentState != initialState }
@@ -118,10 +120,18 @@ extension GoalAddView {
 
         var color: GoalColor = .blue
         var milestones: [MilestoneDraft] = []
-
+        var holidayYears: ClosedRange<Int>? {
+            guard includesHolidays, let range = goalRange else { return nil }
+            let gregorian = Calendar(identifier: .gregorian)
+            return gregorian.component(.year, from: range.lowerBound)...gregorian.component(.year, from: range.upperBound)
+        }
         var availability: Availability
         var offWeekdays: OffWeekdays = [] { didSet { updateAvailability() } }
-        var offDays: [Date] = [] { didSet { updateAvailability() } }
+        var includesHolidays: Bool = false { didSet { updateAvailability() } }
+        var holidays: [Holiday] = [] { didSet { updateAvailability() } }
+        var offDays: [Date] {
+            includesHolidays ? holidays.offDays(calendar: calendar) : []
+        }
         var lastMilestoneDay: Int {
             milestones.map(\.dayNumber).max() ?? 0
         }
@@ -167,17 +177,6 @@ extension GoalAddView {
             offWeekdays.formSymmetricDifference(day)
         }
 
-        func addOffDay(_ date: Date) {
-            let day = calendar.startOfDay(for: date)
-            guard !offDays.contains(day) else { return }
-            offDays.append(day)
-            offDays.sort()
-        }
-
-        func removeOffDay(_ date: Date) {
-            offDays.removeAll { $0 == calendar.startOfDay(for: date) }
-        }
-
         func addMilestone(title: String, on date: Date) {
             let days = calendar.dateComponents([.day], from: startDay, to: date).day
             let draft = MilestoneDraft(title: title.trimmingCharacters(in: .whitespacesAndNewlines), dayNumber: (days ?? 0) + 1)
@@ -201,9 +200,9 @@ extension GoalAddView {
 
         private static func makeState(title: String, startDay: Date, durationDays: Int,
                                       color: GoalColor, offWeekdays: OffWeekdays,
-                                      offDays: [Date], milestones: [MilestoneDraft]) -> FormState {
+                                      includesHolidays: Bool, milestones: [MilestoneDraft]) -> FormState {
             FormState(title: title, startDay: startDay, durationDays: durationDays,
-                      color: color, offWeekdays: offWeekdays, offDays: offDays,
+                      color: color, offWeekdays: offWeekdays, includesHolidays: includesHolidays,
                       milestones: milestones.map { MilestoneKey(title: $0.title, dayNumber: $0.dayNumber) })
         }
 
@@ -238,11 +237,9 @@ extension GoalAddView {
             let goal: Goal
             if let editingGoal {
                 goal = editingGoal
-                // TODO(holidays): pass the real includesHolidays value instead of hardcoded false
-                goal.update(title: trimmingTitle, startDay: startDay, endDay: endDay, color: color, offWeekdays: offWeekdays, includesHolidays: false, calendar: calendar)
+                goal.update(title: trimmingTitle, startDay: startDay, endDay: endDay, color: color, offWeekdays: offWeekdays, includesHolidays: includesHolidays, calendar: calendar)
             } else {
-                // TODO(holidays): pass the real includesHolidays value instead of hardcoded false
-                goal = Goal(title: trimmingTitle, startDay: startDay, endDay: endDay, color: color, offWeekdays: offWeekdays, includesHolidays: false, calendar: calendar)
+                goal = Goal(title: trimmingTitle, startDay: startDay, endDay: endDay, color: color, offWeekdays: offWeekdays, includesHolidays: includesHolidays, calendar: calendar)
                 context.insert(goal)
             }
             syncMilestones(of: goal, in: context)

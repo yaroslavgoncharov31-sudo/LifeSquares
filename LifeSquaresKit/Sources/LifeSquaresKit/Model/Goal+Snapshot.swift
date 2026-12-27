@@ -9,7 +9,7 @@ public extension Goal {
             now: now,
             calendar: calendar,
             offWeekdays: OffWeekdays(rawValue: offWeekdaysRaw),
-            offDays: (includesHolidays ? holidays.compactMap{ ($0.day.toDate(calendar: calendar)) } : []),
+            offDays: (includesHolidays ? holidays.offDays(calendar: calendar) : []),
             milestones: (milestones ?? []).map { MilestoneInput(targetDate: $0.targetDay, status: $0.status) }
         )
     }

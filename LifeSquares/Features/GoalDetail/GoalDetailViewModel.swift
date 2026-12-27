@@ -12,6 +12,7 @@ extension GoalDetailView {
         let goal: Goal
         private let calendar: Calendar
         private let now: () -> Date
+        private var holidays: [Holiday]
 
         private(set) var snapshot: GoalSnapshot
         private(set) var cells: [DayCellModel]
@@ -26,12 +27,12 @@ extension GoalDetailView {
         var isReadOnly: Bool { snapshot.timeline.isFinished }
         
 
-        init(goal: Goal, calendar: Calendar, now: @escaping () -> Date = Date.init) {
+        init(goal: Goal, calendar: Calendar, now: @escaping () -> Date = Date.init, holidays: [Holiday]) {
             self.goal = goal
             self.calendar = calendar
             self.now = now
-            // TODO(holidays): pass real holidays instead of an empty array
-            let snapshot = goal.snapshot(now: now(), calendar: calendar, holidays: [])
+            self.holidays = holidays
+            let snapshot = goal.snapshot(now: now(), calendar: calendar, holidays: holidays)
             self.snapshot = snapshot
             self.cells = Self.makeCells(from: snapshot)
         }
@@ -52,10 +53,13 @@ extension GoalDetailView {
                 throw error
             }
         }
+        func update(_ holidays: [Holiday]) {
+            self.holidays = holidays
+            refresh()
+        }
 
         func refresh() {
-            // TODO(holidays): pass real holidays instead of an empty array
-            snapshot = goal.snapshot(now: now(), calendar: calendar, holidays: [])
+            snapshot = goal.snapshot(now: now(), calendar: calendar, holidays: holidays)
             cells = Self.makeCells(from: snapshot)
         }
         func deleteGoal() throws {

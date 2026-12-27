@@ -3,7 +3,7 @@ internal import TimeCore
 @testable import LifeSquares
 import SwiftData
 import Testing
-internal import LifeSquaresKit
+@testable internal import LifeSquaresKit
 
 @MainActor
 struct GoalDetailViewModelTests {
@@ -29,7 +29,7 @@ struct GoalDetailViewModelTests {
             offWeekdays: [],
             includesHolidays: false
         )
-        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now })
+        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now }, holidays: [])
 
         #expect(vm.snapshot.dayText == "Starting in 5 days")
     }
@@ -51,7 +51,7 @@ struct GoalDetailViewModelTests {
             offWeekdays: [],
             includesHolidays: false
         )
-        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now })
+        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now }, holidays: [])
         #expect(vm.snapshot.dayText == expected)
     }
 
@@ -88,7 +88,7 @@ struct GoalDetailViewModelTests {
         m2.status = .closed
         m3.status = .closed
         m4.status = .closed
-        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now })
+        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now }, holidays: [])
 
         #expect(vm.snapshot.milestoneText == "4/6")
     }
@@ -104,7 +104,7 @@ struct GoalDetailViewModelTests {
             offWeekdays: [],
             includesHolidays: false
         )
-        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now })
+        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now }, holidays: [])
 
         #expect(vm.snapshot.milestoneText == "No milestones")
     }
@@ -120,7 +120,7 @@ struct GoalDetailViewModelTests {
             offWeekdays: [.saturday, .sunday],
             includesHolidays: false
         )
-        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now })
+        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now }, holidays: [])
 
         #expect(vm.snapshot.workingDayText == "5/10")
     }
@@ -148,7 +148,7 @@ struct GoalDetailViewModelTests {
         m2.goal = goal
         m3.goal = goal
         m4.goal = goal
-        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now })
+        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now }, holidays: [])
 
         #expect(vm.snapshot.forecast.forecastValue == "—")
         #expect(vm.snapshot.forecast.forecastLabel == "Not enough data")
@@ -181,7 +181,7 @@ struct GoalDetailViewModelTests {
         m2.status = .closed
         m3.status = .closed
         m4.status = .closed
-        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now })
+        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now }, holidays: [])
 
         #expect(vm.snapshot.forecast.forecastValue == "✓")
         #expect(vm.snapshot.forecast.forecastLabel == "all milestones closed")
@@ -212,7 +212,7 @@ struct GoalDetailViewModelTests {
         m4.goal = goal
         m1.status = .closed
         m2.status = .closed
-        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now })
+        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now }, holidays: [])
 
         #expect(vm.snapshot.forecast.forecastValue == "~5")
         #expect(vm.snapshot.forecast.forecastLabel == "needed at this pace")
@@ -234,7 +234,7 @@ struct GoalDetailViewModelTests {
             offWeekdays: [.saturday, .sunday],
             includesHolidays: false
         )
-        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now })
+        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now }, holidays: [])
 
         #expect(vm.snapshot.gridAccessibilityText == output)
     }
@@ -250,7 +250,7 @@ struct GoalDetailViewModelTests {
             offWeekdays: [.saturday, .sunday],
             includesHolidays: false
         )
-        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now })
+        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now }, holidays: [])
 
         #expect(vm.cells.count == vm.snapshot.timeline.totalDays)
         #expect(vm.cells[vm.snapshot.timeline.elapsedDays].state == .today)
@@ -270,7 +270,7 @@ struct GoalDetailViewModelTests {
         let targertDay = helper.makeDate(year: 2026, month: 10, day: 20, hour: 10, minute: 30, calendar: calendar)
         let m = Milestone(title: "Test", targetDay: targertDay)
         m.goal = goal
-        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now })
+        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now }, holidays: [])
 
         context.insert(goal)
         context.insert(m)
@@ -306,12 +306,48 @@ struct GoalDetailViewModelTests {
             offWeekdays: [.saturday, .sunday],
             includesHolidays: false
         )
-        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now })
+        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now }, holidays: [])
         #expect(vm.snapshot.dayText == "7/14")
 
         now = helper.makeDate(year: 2026, month: 10, day: 20, hour: 10, minute: 30, calendar: calendar)
         vm.refresh()
 
         #expect(vm.snapshot.dayText == "8/14")
+    }
+
+    @Test func updateHolidays_recalculatesWorkingDays() {
+        let calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
+        let now = helper.makeDate(year: 2026, month: 10, day: 15, hour: 10, minute: 30, calendar: calendar)
+        let goal = Goal(
+        title: "Test",
+        startDay: helper.makeDate(year: 2026, month: 10, day: 12, hour: 10, minute: 30, calendar: calendar),
+        endDay: helper.makeDate(year: 2026, month: 10, day: 25, hour: 10, minute: 30, calendar: calendar),
+        color: .slate,
+        offWeekdays: [],
+        includesHolidays: true
+    )
+        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now }, holidays: [])
+        #expect(vm.snapshot.workingDayText == "11/14")
+        let holiday = Holiday(day: Day(year: 2026, month: 10, date: 16), name: "SomeHoliday")
+        vm.update([holiday])
+        #expect(vm.snapshot.workingDayText == "10/13")
+    }
+
+    @Test func updateHolidays_flagOff_changesNothing() {
+        let calendar = helper.makeCalendar(timeZoneID: "Europe/Warsaw")
+        let now = helper.makeDate(year: 2026, month: 10, day: 15, hour: 10, minute: 30, calendar: calendar)
+        let goal = Goal(
+            title: "Test",
+            startDay: helper.makeDate(year: 2026, month: 10, day: 12, hour: 10, minute: 30, calendar: calendar),
+            endDay: helper.makeDate(year: 2026, month: 10, day: 25, hour: 10, minute: 30, calendar: calendar),
+            color: .slate,
+            offWeekdays: [],
+            includesHolidays: false
+        )
+        let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now }, holidays: [])
+        #expect(vm.snapshot.workingDayText == "11/14")
+        let holiday = Holiday(day: Day(year: 2026, month: 10, date: 16), name: "SomeHoliday")
+        vm.update([holiday])
+        #expect(vm.snapshot.workingDayText == "11/14")
     }
 }

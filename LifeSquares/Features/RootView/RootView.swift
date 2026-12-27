@@ -5,24 +5,34 @@ import WidgetKit
 import TimeCore
 
 struct RootView: View {
+    @Environment(\.holidaySettings) private var settings
+
     @State private var demoContainer: ModelContainer? = nil
     @State private var now = Date()
+
     private var isDemo: Bool { demoContainer != nil }
     private let calendar = Calendar.autoupdatingCurrent
+    private var activeHolidays: [Holiday] {
+        holidayModel.holidays.filter { !settings.disabledHolidays.contains($0.name) }
+    }
+
+    let holidayModel: HolidayModel
+
     var body: some View {
         ZStack {
             NavigationStack {
                 GoalListView(now: now, calendar: calendar, isDemo: isDemo,
-                             onStartDemo: { withAnimation { demoContainer = DemoGoalFactory.container()}})
+                             onStartDemo: { withAnimation { demoContainer = DemoGoalFactory.container()}}, holidays: activeHolidays)
                 .navigationDestination(for: Goal.self) { goal in
-                    GoalDetailView(today: now, goal: goal, calendar: calendar)
+                    GoalDetailView(today: now, goal: goal, calendar: calendar, holidays: activeHolidays)
                 }
                 .navigationDestination(for: Route.self) { route in
                     switch route {
-                    case .archive: GoalArchiveView(now: now, calendar: calendar)
+                    case .archive: GoalArchiveView(now: now, calendar: calendar, holidays: activeHolidays)
                     }
                 }
             }
+            .modifier(HolidayLoader(model: holidayModel))
             .modelContainer(demoContainer ?? SharedModelContainer.shared)
             .id(isDemo)
             .transition(.opacity)
@@ -44,6 +54,6 @@ struct RootView: View {
 }
 
 #Preview {
-    RootView()
+    RootView(holidayModel: HolidayModel(repository: nil))
         .preferredColorScheme(.dark)
 }

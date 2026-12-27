@@ -23,6 +23,3 @@ extension View {
     }
 }
 
-#Preview {
-    RootView()
-}

@@ -15,3 +15,9 @@ public struct Day: Codable, Hashable, Sendable {
         return calendar.date(from: components)
     }
 }
+
+public extension [Holiday] {
+    func offDays(calendar: Calendar) -> [Date] {
+        compactMap { $0.day.toDate(calendar: calendar) }
+    }
+}
