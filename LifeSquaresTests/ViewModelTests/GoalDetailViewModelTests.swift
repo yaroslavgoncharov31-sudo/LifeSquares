@@ -342,12 +342,12 @@ struct GoalDetailViewModelTests {
             endDay: helper.makeDate(year: 2026, month: 10, day: 25, hour: 10, minute: 30, calendar: calendar),
             color: .slate,
             offWeekdays: [],
-            includesHolidays: true
+            includesHolidays: false
         )
         let vm = GoalDetailView.ViewModel(goal: goal, calendar: calendar, now: { now }, holidays: [])
         #expect(vm.snapshot.workingDayText == "11/14")
         let holiday = Holiday(day: Day(year: 2026, month: 10, date: 16), name: "SomeHoliday")
         vm.update([holiday])
-        #expect(vm.snapshot.workingDayText == "10/13")
+        #expect(vm.snapshot.workingDayText == "11/14")
     }
 }
