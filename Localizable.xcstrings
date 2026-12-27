@@ -1072,7 +1072,20 @@
       }
     },
     "Holidays count as normal days off" : {
-
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Święta liczą się jako zwykłe dni wolne"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Праздники считаются обычными выходными"
+          }
+        }
+      }
     },
     "How forecast works" : {
       "localizations" : {
