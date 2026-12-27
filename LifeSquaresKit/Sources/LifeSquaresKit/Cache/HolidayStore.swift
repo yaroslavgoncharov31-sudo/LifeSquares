@@ -1,6 +1,6 @@
 import Foundation
 
-public struct HolidayStore {
+public struct HolidayStore: Sendable {
 
     private let countriesFileName: String = "countries.json"
     public let directory: URL
