@@ -1,5 +1,6 @@
 import SwiftUI
 import LifeSquaresKit
+import WidgetKit
 
 @Observable
 final class UIHolidaySettings {
@@ -50,6 +51,7 @@ final class UIHolidaySettings {
         mode = settings.countryMode
         countryCode = settings.countryCode
         disabledHolidays = countryCode.map { settings.disabledHolidays(countryCode: $0) } ?? []
+        WidgetCenter.shared.reloadAllTimelines()
     }
 }
 

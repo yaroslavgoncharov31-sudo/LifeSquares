@@ -49,15 +49,29 @@ struct GoalProvider: AppIntentTimelineProvider {
             Logger.widget.info("No goal found (selected ID: \((goalID?.uuidString ?? "none"), privacy: .public))")
             return [GoalEntry(date: .now, content: .noGoal)]
         }
+        let cached = cachedHolidays(for: goal)
         return (0..<days).compactMap { offset in
             guard let day = calendar.date(byAdding: .day, value: offset, to: today) else { return nil }
             let date = offset == 0 ? now : day
             return GoalEntry(date: date, content: .goal(
                 title: goal.title,
                 color: goal.color,
-                // TODO(holidays): pass real holidays instead of an empty array
-                snapshot: goal.snapshot(now: date, calendar: calendar, holidays: [])))
+                snapshot: goal.snapshot(now: date, calendar: calendar, holidays: cached)))
         }
+    }
+
+    private func cachedHolidays(for goal: Goal) -> [Holiday] {
+        let settings = HolidaySettings.makeAppGroupSettings()
+        guard goal.includesHolidays, goal.startDay <= goal.endDay,
+              let code = settings.countryCode,
+              let store = HolidayStore.makeAppGroupStorage() else { return [] }
+        let gregorian = Calendar(identifier: .gregorian)
+        let years = gregorian.component(.year, from: goal.startDay)...gregorian.component(.year, from: goal.endDay)
+        let disabled = settings.disabledHolidays(countryCode: code)
+
+        return years
+            .flatMap { (try? store.readHolidays(countryCode: code, year: $0)) ?? [] }
+            .filter { !disabled.contains($0.name) }
     }
 
 }

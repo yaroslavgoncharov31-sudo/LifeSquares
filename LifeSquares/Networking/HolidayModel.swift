@@ -1,5 +1,6 @@
 import Foundation
 import LifeSquaresKit
+import WidgetKit
 import os
 
 @Observable
@@ -25,6 +26,7 @@ final class HolidayModel {
             let loaded = try await repository.holidays(countryCode: countryCode, years: years)
             try Task.checkCancellation()
             holidays = loaded
+            WidgetCenter.shared.reloadAllTimelines()
         } catch is CancellationError {
 
         } catch {
