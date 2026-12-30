@@ -511,6 +511,9 @@
         }
       }
     },
+    "Automatic" : {
+
+    },
     "Beta test with friends" : {
       "localizations" : {
         "pl" : {
@@ -590,6 +593,9 @@
           }
         }
       }
+    },
+    "Chosen Holidays" : {
+
     },
     "Close %@" : {
       "localizations" : {
@@ -686,6 +692,9 @@
           }
         }
       }
+    },
+    "Country" : {
+
     },
     "Create" : {
       "localizations" : {
@@ -975,6 +984,9 @@
         }
       }
     },
+    "Failed to load holidays" : {
+
+    },
     "Finish math review" : {
       "localizations" : {
         "pl" : {
@@ -1070,6 +1082,9 @@
           }
         }
       }
+    },
+    "Holidays" : {
+
     },
     "Holidays count as normal days off" : {
       "localizations" : {
@@ -1311,6 +1326,12 @@
         }
       }
     },
+    "Not selected" : {
+
+    },
+    "Ok" : {
+
+    },
     "OK" : {
       "localizations" : {
         "pl" : {
@@ -1519,6 +1540,9 @@
         }
       }
     },
+    "Select All" : {
+
+    },
     "Select goal" : {
       "localizations" : {
         "pl" : {
@@ -1534,6 +1558,9 @@
           }
         }
       }
+    },
+    "Settings" : {
+
     },
     "Ship it" : {
       "localizations" : {

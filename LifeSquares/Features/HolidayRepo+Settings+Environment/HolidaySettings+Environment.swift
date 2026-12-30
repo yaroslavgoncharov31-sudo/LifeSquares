@@ -37,6 +37,15 @@ final class UIHolidaySettings {
         reload()
     }
 
+    func setAllHolidays(_ holidayNames: Set<String>, isEnabled: Bool) {
+        guard let countryCode else { return }
+        let names = isEnabled
+        ? disabledHolidays.subtracting(holidayNames)
+        : disabledHolidays.union(holidayNames)
+        settings.setDisabledHolidays(names, countryCode: countryCode)
+        reload()
+    }
+
     private func reload() {
         mode = settings.countryMode
         countryCode = settings.countryCode

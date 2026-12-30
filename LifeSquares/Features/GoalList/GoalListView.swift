@@ -43,6 +43,11 @@ struct GoalListView: View {
                         Label("Archive", systemImage: "archivebox")
                     }
                 }
+                ToolbarItem(placement: .topBarLeading) {
+                    NavigationLink(value: Route.settings) {
+                        Label("Settings", systemImage: "gearshape")
+                    }
+                }
             }
 
             .alert("You are in demo mode", isPresented: $showWarning) {
