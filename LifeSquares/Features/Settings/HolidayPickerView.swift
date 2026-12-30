@@ -5,7 +5,8 @@ struct HolidayPickerView: View {
     @Environment(\.holidaySettings) private var settings
     @Environment(\.holidayRepository) private var repository
     @State private var holidays: [Holiday] = []
-    @State private var loadFailed = false
+    @State private var loadFailed: Bool = false
+    @State private var retryFlag: Bool = false
     private var allSelected: Binding<Bool> {
         let names = Set(holidays.map(\.name))
         return Binding(
@@ -21,17 +22,26 @@ struct HolidayPickerView: View {
                     .disabled(holidays.isEmpty)
             }
             ForEach(holidays, id: \.name) { holiday in
-                Toggle(holiday.name, isOn: Binding(
-                        get: { !settings.disabledHolidays.contains(holiday.name) },
-                        set: { settings.setHoliday(holiday.name, isEnabled: $0) }
-                    ))
+                Toggle(isOn: Binding(
+                    get: { !settings.disabledHolidays.contains(holiday.name) },
+                    set: { settings.setHoliday(holiday.name, isEnabled: $0) }
+                )) {
+                    Text(holiday.name)
+                    HStack {
+                        Text("Happening: \(holiday.day.month).\(holiday.day.date)")
+                            .monospacedDigit()
+                            .foregroundStyle(.secondary)
+                    }
+                }
             }
         }
+        .navigationTitle("Selected Holidays")
         .task {
             await load()
         }
         .alert("Failed to load holidays", isPresented: $loadFailed) {
-            Button("Ok") { loadFailed = false }
+            Button("Retry", role: .confirm) { Task { await load() } }
+            Button("OK", role: .cancel) { loadFailed = false }
         }
     }
     private func load() async {
@@ -49,7 +59,6 @@ struct HolidayPickerView: View {
         }
     }
 }
-
 #Preview {
     HolidayPickerView()
 }
