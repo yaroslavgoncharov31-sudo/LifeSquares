@@ -1151,29 +1151,6 @@
         }
       }
     },
-    "Happening: %lld.%lld" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Happening: %1$lld.%2$lld"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Data: %2$lld.%1$lld"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Дата: %2$lld.%1$lld"
-          }
-        }
-      }
-    },
     "Holidays" : {
       "localizations" : {
         "pl" : {
