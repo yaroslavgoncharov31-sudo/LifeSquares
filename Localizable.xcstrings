@@ -511,6 +511,22 @@
         }
       }
     },
+    "Automatic" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatycznie"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автоматически"
+          }
+        }
+      }
+    },
     "Beta test with friends" : {
       "localizations" : {
         "pl" : {
@@ -587,6 +603,22 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Выберите цель для показа в виджете"
+          }
+        }
+      }
+    },
+    "Chosen Holidays" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybrane święta"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбранные праздники"
           }
         }
       }
@@ -683,6 +715,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Не удалось сохранить цель. %@"
+          }
+        }
+      }
+    },
+    "Country" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kraj"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Страна"
           }
         }
       }
@@ -975,6 +1023,38 @@
         }
       }
     },
+    "Failed to load countries" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się załadować listy krajów"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось загрузить список стран"
+          }
+        }
+      }
+    },
+    "Failed to load holidays" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się załadować świąt"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось загрузить праздники"
+          }
+        }
+      }
+    },
     "Finish math review" : {
       "localizations" : {
         "pl" : {
@@ -1067,6 +1147,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Цели, добавленные в демо-режиме, будут удалены при выходе."
+          }
+        }
+      }
+    },
+    "Holidays" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Święta"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Праздники"
           }
         }
       }
@@ -1311,6 +1407,22 @@
         }
       }
     },
+    "Not selected" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie wybrano"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не выбрана"
+          }
+        }
+      }
+    },
     "OK" : {
       "localizations" : {
         "pl" : {
@@ -1439,6 +1551,22 @@
         }
       }
     },
+    "Retry" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spróbuj ponownie"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторить"
+          }
+        }
+      }
+    },
     "Run 1 km without stopping" : {
       "localizations" : {
         "pl" : {
@@ -1519,6 +1647,22 @@
         }
       }
     },
+    "Select All" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaznacz wszystkie"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать все"
+          }
+        }
+      }
+    },
     "Select goal" : {
       "localizations" : {
         "pl" : {
@@ -1531,6 +1675,54 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Выбрать цель"
+          }
+        }
+      }
+    },
+    "Select your country" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz kraj"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите страну"
+          }
+        }
+      }
+    },
+    "Selected Holidays" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybrane święta"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбранные праздники"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ustawienia"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки"
           }
         }
       }

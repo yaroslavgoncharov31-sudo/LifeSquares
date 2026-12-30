@@ -29,6 +29,7 @@ struct RootView: View {
                 .navigationDestination(for: Route.self) { route in
                     switch route {
                     case .archive: GoalArchiveView(now: now, calendar: calendar, holidays: activeHolidays)
+                    case .settings: SettingsView()
                     }
                 }
             }
