@@ -6,7 +6,6 @@ struct HolidayPickerView: View {
     @Environment(\.holidayRepository) private var repository
     @State private var holidays: [Holiday] = []
     @State private var loadFailed: Bool = false
-    @State private var retryFlag: Bool = false
     private var allSelected: Binding<Bool> {
         let names = Set(holidays.map(\.name))
         return Binding(
@@ -27,9 +26,8 @@ struct HolidayPickerView: View {
                     set: { settings.setHoliday(holiday.name, isEnabled: $0) }
                 )) {
                     Text(holiday.name)
-                    HStack {
-                        Text("Happening: \(holiday.day.month).\(holiday.day.date)")
-                            .monospacedDigit()
+                    if let date = holiday.day.toDate(calendar: .current) {
+                        Text(date.formatted(.dateTime.day().month(.wide)))
                             .foregroundStyle(.secondary)
                     }
                 }

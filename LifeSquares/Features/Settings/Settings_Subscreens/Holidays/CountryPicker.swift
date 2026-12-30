@@ -8,7 +8,6 @@ struct CountryPickerView: View {
     @State private var countries: [Country] = []
     @State private var search: String = ""
     @State private var loadFailed: Bool = false
-    @State private var retryFlag: Bool = false
     private var filtered: [Country] {
         search.isEmpty ? countries : countries.filter {
             $0.name.localizedStandardContains(search)
@@ -30,8 +29,7 @@ struct CountryPickerView: View {
         }
         .navigationTitle("Select your country")
         .task {
-                await load()
-                retryFlag = false
+            await load()
         }
         .alert("Failed to load countries", isPresented: $loadFailed) {
             Button("Retry", role: .confirm) { Task { await load() } }
