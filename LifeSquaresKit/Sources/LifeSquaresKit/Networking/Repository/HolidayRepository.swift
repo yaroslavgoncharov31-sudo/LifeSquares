@@ -1,6 +1,6 @@
 import Foundation
 
-public struct HolidayRepository {
+public struct HolidayRepository: Sendable {
     private let client: any HTTPClient
     private let store: HolidayStore
 
