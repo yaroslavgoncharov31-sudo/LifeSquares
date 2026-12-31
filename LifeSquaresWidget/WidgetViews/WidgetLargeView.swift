@@ -47,9 +47,16 @@ struct WidgetLargeView: View {
             Text(milestone.title)
                 .lineLimit(1)
             Spacer()
-            Text("\(daysBeforeMilestone(milestone: milestone, timeline: timeline)) days")
-                .monospacedDigit()
-                .foregroundStyle(.secondary)
+            let daysBefore = daysBeforeMilestone(milestone: milestone, timeline: timeline)
+            if daysBefore == 0 {
+                Text("Today")
+                    .foregroundStyle(.secondary)
+            } else {
+                Text("\(daysBefore) days")
+                    .monospacedDigit()
+                    .foregroundStyle(.secondary)
+            }
+
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

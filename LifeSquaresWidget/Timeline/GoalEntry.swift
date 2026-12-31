@@ -38,7 +38,7 @@ extension GoalEntry {
                                     MilestoneInput(targetDate: calendar.date(from: DateComponents(year: 2026, month: 11, day: 9, hour: 9, minute: 31)) ?? .now, status: .open)
                                 ]
                             ), milestones: [
-                                    UpcomingMilestone(id: UUID(), title: "First run", day: calendar.date(from: DateComponents(year: 2026, month: 11, day: 2, hour: 9, minute: 31))!),
+                                    UpcomingMilestone(id: UUID(), title: "First run", day: calendar.date(from: DateComponents(year: 2026, month: 10, day: 31, hour: 9, minute: 31))!),
                                     UpcomingMilestone(id: UUID(), title: "Run 3km without stopping", day: calendar.date(from: DateComponents(year: 2026, month: 11, day: 20, hour: 9, minute: 31))!),
                                     UpcomingMilestone(id: UUID(), title: "Run with friends", day: calendar.date(from: DateComponents(year: 2026, month: 11, day: 30, hour: 9, minute: 31))!)
                                            ]
