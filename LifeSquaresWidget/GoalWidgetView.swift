@@ -15,7 +15,7 @@ struct GoalWidgetView: View {
                 .containerBackground(for: .widget) {
                     GoalWidgetBackground(color: GoalColor.slate, startPoint: .topLeading, endPoint: .bottomTrailing)
                 }
-        case let .goal(title, color, snapshot, _):
+        case let .goal(title, color, snapshot, milestones):
             switch family {
             case .systemSmall: WidgetSmallView(title: title, color: color, snapshot: snapshot, columnCount: 10)
                     .containerBackground(for: .widget) {
@@ -34,6 +34,10 @@ struct GoalWidgetView: View {
                         GoalWidgetBackground(color: color, startPoint: .topLeading, endPoint: .bottomTrailing)
                     }
             case .accessoryInline: AccessoryInlineView(title: title, snapshot: snapshot)
+                    .containerBackground(for: .widget) {
+                        GoalWidgetBackground(color: color, startPoint: .topLeading, endPoint: .bottomTrailing)
+                    }
+            case .systemLarge: WidgetLargeView(title: title, color: color, snapshot: snapshot, columnCount: 14, milestones: milestones)
                     .containerBackground(for: .widget) {
                         GoalWidgetBackground(color: color, startPoint: .topLeading, endPoint: .bottomTrailing)
                     }

@@ -18,7 +18,8 @@ struct LifeSquaresWidget: Widget {
             .accessoryInline,
             .accessoryRectangular,
             .systemSmall,
-            .systemMedium
+            .systemMedium,
+            .systemLarge
         ])
     }
 }

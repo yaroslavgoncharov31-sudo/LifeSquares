@@ -1391,6 +1391,9 @@
         }
       }
     },
+    "No upcoming milestones" : {
+
+    },
     "Non-working days" : {
       "localizations" : {
         "pl" : {
@@ -1887,6 +1890,9 @@
           }
         }
       }
+    },
+    "Upcoming milestones:" : {
+
     },
     "Working days left" : {
       "localizations" : {
