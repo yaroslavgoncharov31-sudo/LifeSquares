@@ -16,6 +16,8 @@ struct WidgetLargeView: View {
             HStack(alignment: .firstTextBaseline) {
                 Text(title)
                     .font(.title2.weight(.semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                 Spacer()
                 BigDayNumber(snapshot: snapshot, size: 52)
                     .layoutPriority(1)
