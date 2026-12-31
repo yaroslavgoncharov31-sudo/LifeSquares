@@ -50,13 +50,22 @@ struct GoalProvider: AppIntentTimelineProvider {
             return [GoalEntry(date: .now, content: .noGoal)]
         }
         let cached = cachedHolidays(for: goal)
+        let openMilestones = (goal.milestones ?? [])
+            .filter { $0.status == .open }
+            .sorted { ($0.targetDay, $0.title) < ($1.targetDay, $1.title)}
         return (0..<days).compactMap { offset in
             guard let day = calendar.date(byAdding: .day, value: offset, to: today) else { return nil }
             let date = offset == 0 ? now : day
+            let upcoming = openMilestones
+                .filter { $0.targetDay >= day }
+                .prefix(3)
+                .map { UpcomingMilestone(id: $0.id, title: $0.title, day: $0.targetDay) }
             return GoalEntry(date: date, content: .goal(
                 title: goal.title,
                 color: goal.color,
-                snapshot: goal.snapshot(now: date, calendar: calendar, holidays: cached)))
+                snapshot: goal.snapshot(now: date, calendar: calendar, holidays: cached),
+                milestones: upcoming
+            ))
         }
     }
 

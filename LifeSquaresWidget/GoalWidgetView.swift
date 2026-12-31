@@ -15,7 +15,7 @@ struct GoalWidgetView: View {
                 .containerBackground(for: .widget) {
                     GoalWidgetBackground(color: GoalColor.slate, startPoint: .topLeading, endPoint: .bottomTrailing)
                 }
-        case let .goal(title, color, snapshot):
+        case let .goal(title, color, snapshot, _):
             switch family {
             case .systemSmall: WidgetSmallView(title: title, color: color, snapshot: snapshot, columnCount: 10)
                     .containerBackground(for: .widget) {
