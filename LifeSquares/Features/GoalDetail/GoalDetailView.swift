@@ -115,7 +115,7 @@ struct GoalDetailView: View {
     private var twoColorToggle: some View {
         Toggle("Two-color background", systemImage: "paintpalette" ,isOn: Binding(
             get: { viewModel.goal.usesTwoColorBackground },
-            set: { value in withAnimation { viewModel.goal.usesTwoColorBackground = value } }
+            set: { value in withAnimation { try? viewModel.setTwoColorBackground(value) } }
         ))
     }
 
