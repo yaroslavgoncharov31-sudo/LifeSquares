@@ -67,7 +67,6 @@
 		C4C57AA930A9E5EA00468A8E /* Exceptions for "LifeSquaresWidget" folder in "LifeSquares" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				WidgetViews/SharedViewComponents/Background/GoalWidgetBackground.swift,
 				"WidgetViews/SharedViewComponents/BigNumbers/BigDayNumber+BigMilestoneNumber.swift",
 				WidgetViews/SharedViewComponents/ViewModifiers/WidgetGlassChip.swift,
 			);
