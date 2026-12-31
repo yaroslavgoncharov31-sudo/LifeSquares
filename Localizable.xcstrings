@@ -1921,7 +1921,20 @@
       }
     },
     "Two-color background" : {
-
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dwukolorowe tło"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Двухцветный фон"
+          }
+        }
+      }
     },
     "Upcoming milestones:" : {
       "localizations" : {
