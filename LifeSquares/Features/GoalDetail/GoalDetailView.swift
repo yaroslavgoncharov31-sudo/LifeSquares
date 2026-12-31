@@ -58,6 +58,9 @@ struct GoalDetailView: View {
             }
         }
     }
+
+    //MAIN SCREEN COMPONENTS
+
     private var milestoneSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             VStack {
@@ -106,6 +109,18 @@ struct GoalDetailView: View {
             style: .primary
         )
     }
+
+    //TOOLBAR COMPONENTS
+
+    private var twoColorToggle: some View {
+        Toggle("Two-color background", systemImage: "paintpalette" ,isOn: Binding(
+            get: { viewModel.goal.usesTwoColorBackground },
+            set: { value in withAnimation { try? viewModel.setTwoColorBackground(value) } }
+        ))
+    }
+
+    //BODY
+
     var body: some View {
         ScrollView {
             summary
@@ -140,6 +155,9 @@ struct GoalDetailView: View {
                     if !viewModel.isReadOnly {
                         Button("Edit", systemImage: "pencil") { showEdit = true; isMilestoneFocused = false }
                     }
+
+                    twoColorToggle
+
                     Button("Delete", systemImage: "trash", role: .destructive) { showDeleteConfirmation = true }
                 } label: {
                     Image(systemName: "ellipsis")
@@ -156,7 +174,7 @@ struct GoalDetailView: View {
             Text("The goal and all its milestones will be removed. This action can't be undone")
         }
         .sensoryFeedback(.warning, trigger: showDeleteConfirmation) { _, isShown in isShown }
-        .background(GoalBackground(color: viewModel.goal.color.color).ignoresSafeArea())
+        .background(GoalBackground(color: viewModel.goal.color, isTwoColor: viewModel.goal.usesTwoColorBackground).ignoresSafeArea())
     }
     private func deleteGoal() {
         dismiss()
@@ -189,7 +207,9 @@ private func qM(goal: Goal) -> Goal {
 #Preview {
     let calendar = Calendar(identifier: .gregorian)
     let now = calendar.date(from: DateComponents(year: 2026, month: 12, day: 28, hour: 10, minute: 30))!
-    GoalDetailView(today: now, goal: qM(goal: q()), calendar: calendar, now: { now }, holidays: [])
+    NavigationStack {
+        GoalDetailView(today: now, goal: qM(goal: q()), calendar: calendar, now: { now }, holidays: [])
+    }
 }
 
 #endif

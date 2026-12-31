@@ -8,6 +8,7 @@ public final class Goal: Identifiable {
     public var title: String = ""
     public var startDay: Date = Date.now
     public var endDay: Date = Date.now
+    public var usesTwoColorBackground: Bool = false
     public var colorRaw: String = GoalColor.blue.rawValue
     public var color: GoalColor {
         get { GoalColor(rawValue: colorRaw) ?? .slate }

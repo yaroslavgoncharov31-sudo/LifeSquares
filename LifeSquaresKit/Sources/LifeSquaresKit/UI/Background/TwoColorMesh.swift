@@ -1,11 +1,14 @@
-import SwiftUI
-import TimeCore
-import LifeSquaresKit
+public import SwiftUI
+public import TimeCore
 
-struct GoalWidgetBackground: View {
-    let color: GoalColor
+public struct TwoColorMesh: View {
+    public let color: GoalColor
 
-    var body: some View {
+    public init(color: GoalColor) {
+        self.color = color
+    }
+
+    public var body: some View {
         let main = color.color
         let second = color.companion.color
 
@@ -31,6 +34,6 @@ struct GoalWidgetBackground: View {
 }
 
 #Preview {
-    GoalWidgetBackground(color: .green)
+    TwoColorMesh(color: .green)
         .colorScheme(.dark)
 }

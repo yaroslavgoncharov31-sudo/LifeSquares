@@ -57,6 +57,10 @@ extension GoalDetailView {
             self.holidays = holidays
             refresh()
         }
+        func setTwoColorBackground(_ isOn: Bool) throws {
+            goal.usesTwoColorBackground = isOn
+            try goal.modelContext?.save()
+        }
 
         func refresh() {
             snapshot = goal.snapshot(now: now(), calendar: calendar, holidays: holidays)
