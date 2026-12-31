@@ -30,7 +30,7 @@
 - **Milestones** — break a goal into steps and close them as you go.
 - **Forecast** — estimates how many working days you need at your current pace. It stays hidden until there's enough data (at least one closed milestone and 20% of working days elapsed), so it doesn't guess from noise.
 - **Archive** — finished goals move out of the main list automatically.
-- **Widgets** — Home Screen (small, medium) and Lock Screen (circular, rectangular, inline), with a configurable goal per widget.
+- **Widgets** — Home Screen (small, medium, large) and Lock Screen (circular, rectangular, inline), with a configurable goal per widget.
 - **Localized** in English, Polish and Russian, including proper plural forms.
 - **Accessibility** — VoiceOver labels for grid and stats.
 
