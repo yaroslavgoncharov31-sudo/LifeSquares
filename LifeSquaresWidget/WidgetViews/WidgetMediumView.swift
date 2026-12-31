@@ -20,9 +20,11 @@ struct WidgetMediumView: View {
                     Spacer(minLength: 0)
                     HStack(alignment: .firstTextBaseline) {
                         BigDayNumber(snapshot: snapshot, size: 36)
-                        Text("Days")
-                            .font(.system(.subheadline, design: .rounded))
-                            .foregroundStyle(.secondary)
+                        if snapshot.timeline.daysUntilStart == nil {
+                            Text("Days")
+                                .font(.system(.subheadline, design: .rounded))
+                                .foregroundStyle(.secondary)
+                        }
                     }
                     HStack(alignment: .firstTextBaseline) {
                         BigMilestoneNumber(snapshot: snapshot)

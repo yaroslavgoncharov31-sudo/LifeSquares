@@ -11,12 +11,19 @@ struct BigDayNumber: View {
         _numberSize = ScaledMetric(wrappedValue: size, relativeTo: .largeTitle)
     }
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 0) {
-            Text(snapshot.timeline.elapsedDays, format: .number)
-                .font(.system(size: numberSize, weight: .medium, design: .rounded))
-            Text("/\(snapshot.timeline.totalDays)")
-                .font(.system(size: numberSize * 0.4, design: .rounded))
-                .foregroundStyle(.secondary)
+        Group {
+            if snapshot.timeline.daysUntilStart != nil {
+                Text(snapshot.compactDayText)
+                    .font(.system(size: numberSize * 0.6, weight: .medium, design: .rounded))
+            } else {
+                HStack(alignment: .firstTextBaseline, spacing: 0) {
+                    Text(snapshot.timeline.elapsedDays, format: .number)
+                        .font(.system(size: numberSize, weight: .medium, design: .rounded))
+                    Text("/\(snapshot.timeline.totalDays)")
+                        .font(.system(size: numberSize * 0.4, design: .rounded))
+                        .foregroundStyle(.secondary)
+                }
+            }
         }
         .lineLimit(1)
         .minimumScaleFactor(0.7)
