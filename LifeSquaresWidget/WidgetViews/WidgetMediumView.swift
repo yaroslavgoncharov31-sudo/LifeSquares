@@ -19,7 +19,7 @@ struct WidgetMediumView: View {
                 VStack(alignment: .leading) {
                     Spacer(minLength: 0)
                     HStack(alignment: .firstTextBaseline) {
-                        BigDayNumber(snapshot: snapshot)
+                        BigDayNumber(snapshot: snapshot, size: 36)
                         Text("Days")
                             .font(.system(.subheadline, design: .rounded))
                             .foregroundStyle(.secondary)
