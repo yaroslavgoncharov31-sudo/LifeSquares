@@ -17,15 +17,8 @@ struct WidgetSmallView: View {
                 .foregroundStyle(.primary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
-            HStack(alignment: .firstTextBaseline, spacing: 0) {
-                Text(snapshot.timeline.elapsedDays, format: .number)
-                    .font(.system(.largeTitle, design: .rounded, weight: .bold))
-                Text("/\(snapshot.timeline.totalDays)")
-                    .font(.system(.subheadline, design: .rounded))
-                    .foregroundStyle(.secondary)
-            }
+            BigDayNumber(snapshot: snapshot, size: 34)
             .widgetGlassChip()
-            .monospacedDigit()
             HStack(alignment: .top) {
                 WidgetGoalGridLayout(color: color, snapshot: snapshot, columnCount: columnCount, size: 50, daysBeforeToday: 19)
             }

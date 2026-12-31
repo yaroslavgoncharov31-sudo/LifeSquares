@@ -201,6 +201,7 @@ struct GoalTimelineTests {
         let offset: Int
         var size = 30
         var before = 9
+        var step = 1
         let expected: Range<Int>
         var testDescription: String { name }
     }
@@ -231,5 +232,22 @@ struct GoalTimelineTests {
         let timeline = GoalTimeline(start: start, end: end, now: now, calendar: calendar)
 
         #expect(timeline.visibleRange(size: c.size, daysBeforeToday: c.before) == c.expected)
+    }
+
+    static let casesForStep: [Case] = [
+        Case(name: "1/4 passed", totalDays: 200, offset: 50, size: 84, step: 14, expected: 28..<112),
+        Case(name: "one day before end", totalDays: 100, offset: 99, size: 84, step: 14,  expected: 28..<100),
+        Case(name: "totalDays less then size", totalDays: 61, offset: 16, size: 84, step: 14, expected: 0..<61),
+    ]
+
+    @Test(arguments: casesForStep)
+    func visibleRange_returnsCorrectValues(_ c: Case) {
+        let start = helper.makeDate(calendar: calendar)
+        let end = calendar.date(byAdding: .day, value: c.totalDays - 1, to: start)!
+        let now = calendar.date(byAdding: .day, value: c.offset, to: start)!
+
+        let timeline = GoalTimeline(start: start, end: end, now: now, calendar: calendar)
+
+        #expect(timeline.visibleRange(size: c.size, daysBeforeToday: c.before, step: c.step) == c.expected)
     }
 }

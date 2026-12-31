@@ -62,13 +62,17 @@ public struct GoalTimeline: Equatable, Sendable {
 }
 
 public extension GoalTimeline {
-    func visibleRange(size: Int, daysBeforeToday: Int) -> Range<Int> {
-        guard totalDays > 0, size > 0 else { return 0..<0 }
+    func visibleRange(size: Int, daysBeforeToday: Int, step: Int = 1) -> Range<Int> {
+        guard totalDays > 0, size > 0, step > 0 else { return 0..<0 }
 
-        let size = min(size, totalDays)                          
         let today = min(max(elapsedDays, 0), totalDays - 1)
-        let lower = min(max(today - daysBeforeToday, 0), totalDays - size)
+        let wanted = max(today - daysBeforeToday, 0)
+        let alignedStart = wanted - wanted % step
 
-        return lower..<(lower + size)
+        let overflow = max(totalDays - size, 0)
+        let lastStart = (overflow + step - 1) / step * step
+
+        let lower = min(alignedStart, lastStart)
+        return lower..<min(lower + size, totalDays)
     }
 }

@@ -14,15 +14,20 @@ struct WidgetMediumView: View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title)
                 .font(.subheadline.weight(.semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
             HStack(alignment: .top, spacing: 16) {
                 WidgetGoalGridLayout(color: color, snapshot: snapshot, columnCount: columnCount, size: 54, daysBeforeToday: 16)
+                    .widgetAccentable()
                 VStack(alignment: .leading) {
                     Spacer(minLength: 0)
                     HStack(alignment: .firstTextBaseline) {
-                        BigDayNumber(snapshot: snapshot)
-                        Text("Days")
-                            .font(.system(.subheadline, design: .rounded))
-                            .foregroundStyle(.secondary)
+                        BigDayNumber(snapshot: snapshot, size: 36)
+                        if snapshot.timeline.daysUntilStart == nil {
+                            Text("Days")
+                                .font(.system(.subheadline, design: .rounded))
+                                .foregroundStyle(.secondary)
+                        }
                     }
                     HStack(alignment: .firstTextBaseline) {
                         BigMilestoneNumber(snapshot: snapshot)

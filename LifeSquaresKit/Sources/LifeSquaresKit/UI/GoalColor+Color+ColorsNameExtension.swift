@@ -26,3 +26,17 @@ public extension GoalColor {
         }
     }
 }
+
+public extension GoalColor {
+    var companion: GoalColor {
+        switch self {
+        case .red: .magenta
+        case .magenta: .violet
+        case .violet: .blue
+        case .blue: .cyan
+        case .cyan: .green
+        case .green: .cyan
+        case .slate: .blue
+        }
+    }
+}
