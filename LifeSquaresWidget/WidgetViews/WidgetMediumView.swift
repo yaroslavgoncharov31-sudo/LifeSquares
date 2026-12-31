@@ -18,6 +18,7 @@ struct WidgetMediumView: View {
                 .minimumScaleFactor(0.8)
             HStack(alignment: .top, spacing: 16) {
                 WidgetGoalGridLayout(color: color, snapshot: snapshot, columnCount: columnCount, size: 54, daysBeforeToday: 16)
+                    .widgetAccentable()
                 VStack(alignment: .leading) {
                     Spacer(minLength: 0)
                     HStack(alignment: .firstTextBaseline) {
