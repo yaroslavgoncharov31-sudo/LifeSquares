@@ -7,7 +7,7 @@ public enum GridWindow {
 }
 
 public extension GoalSnapshot {
-    func windowCells(size: Int = GridWindow.size, daysBeforeToday: Int = GridWindow.daysBeforeToday) -> [DayCellModel] {
-        timeline.visibleRange(size: size, daysBeforeToday: daysBeforeToday).compactMap { DayCellModel.make(index: $0, snapshot: self) }
+    func windowCells(size: Int = GridWindow.size, daysBeforeToday: Int = GridWindow.daysBeforeToday, step: Int = 1) -> [DayCellModel] {
+        timeline.visibleRange(size: size, daysBeforeToday: daysBeforeToday, step: step).compactMap { DayCellModel.make(index: $0, snapshot: self) }
     }
 }

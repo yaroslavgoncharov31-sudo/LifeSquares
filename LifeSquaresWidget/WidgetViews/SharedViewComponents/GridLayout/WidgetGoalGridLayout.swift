@@ -12,7 +12,7 @@ struct WidgetGoalGridLayout: View {
 
     var body: some View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 2), count: columnCount), spacing: 2) {
-            ForEach(snapshot.windowCells(size: size, daysBeforeToday: daysBeforeToday)) {
+            ForEach(snapshot.windowCells(size: size, daysBeforeToday: daysBeforeToday, step: columnCount)) {
                 DayCell(cell: $0, color: color)
             }
         }
