@@ -207,7 +207,9 @@ private func qM(goal: Goal) -> Goal {
 #Preview {
     let calendar = Calendar(identifier: .gregorian)
     let now = calendar.date(from: DateComponents(year: 2026, month: 12, day: 28, hour: 10, minute: 30))!
-    GoalDetailView(today: now, goal: qM(goal: q()), calendar: calendar, now: { now }, holidays: [])
+    NavigationStack {
+        GoalDetailView(today: now, goal: qM(goal: q()), calendar: calendar, now: { now }, holidays: [])
+    }
 }
 
 #endif
